@@ -155,6 +155,19 @@ def apply_name(payload, actor):
     print(f"Verified {player['id']} against archive, recovered {n} matches.")
 
 
+def duplicate_at(snapshots, requested_time):
+    if not requested_time:
+        return snapshots
+    target = parse_time(requested_time)
+    # The website supplies seconds. Only the manual Actions form may omit them.
+    if len(requested_time) <= 16:
+        matches = [s for s in snapshots if s["captured_at"][:16] == target[:16]]
+        if len(matches) > 1:
+            raise ValueError("Multiple records in this minute. Select an exact time on the website.")
+        return matches
+    return [s for s in snapshots if parse_time(s["captured_at"]) == target]
+
+
 def resolve_duplicate(args, actor):
     ensure_data_files()
     config = read_json(PLAYERS_FILE)
@@ -169,9 +182,7 @@ def resolve_duplicate(args, actor):
         if int(snapshot.get("season", 0)) == season
         and len(snapshot.get("players", {}).get(player["id"], {}).get("candidates", [])) > 1
     ]
-    if requested_time:
-        target_time = parse_time(requested_time)
-        snapshots = [snapshot for snapshot in snapshots if str(snapshot.get("captured_at", ""))[:16] == target_time[:16]]
+    snapshots = duplicate_at(snapshots, requested_time)
     if not snapshots:
         raise ValueError("No matching duplicate-name snapshot was found")
     snapshot = snapshots[-1]
@@ -268,9 +279,7 @@ def exclude_duplicate(args, actor):
         if int(snapshot.get("season", 0)) == season
         and len(snapshot.get("players", {}).get(player["id"], {}).get("candidates", [])) > 1
     ]
-    if requested_time:
-        target_time = parse_time(requested_time)
-        snapshots = [snapshot for snapshot in snapshots if str(snapshot.get("captured_at", ""))[:16] == target_time[:16]]
+    snapshots = duplicate_at(snapshots, requested_time)
     if not snapshots:
         raise ValueError("No matching duplicate-name snapshot was found")
     snapshot = snapshots[-1]
@@ -380,7 +389,8 @@ def apply_duplicate_issue(args, actor):
 def apply_website_issue(args, actor):
     """Owner-only website requests. Public visitors can prepare, never authorize writes."""
     ensure_owner()
-    body = str(args.body or "").strip()
+    # Browser form submissions may use CRLF instead of LF in the issue body.
+    body = str(args.body or "").replace("\r\n", "\n").replace("\r", "\n").strip()
     if body.startswith("DOGE_DUPLICATE_ACTION_V1\n"):
         return apply_duplicate_issue(args, actor)
     marker, separator, encoded = body.partition("\n")
@@ -618,10 +628,12 @@ def import_csv(args):
             if snap.get("leaderboard_total") is None and total is not None:
                 snap["leaderboard_total"] = total
             status = (row.get("榜单状态") or row.get("found") or "").strip()
-            found = status in ("上榜", "true", "True", "1") or bool(rank_text)
+            status_only = (source_name == "状态记录" and status in ("上榜", "未上榜")
+                           and score is None and not rank_text)
+            found = not status_only and (status in ("上榜", "true", "True", "1") or bool(rank_text))
             state = {"found": found, "rank": int(float(rank_text)) if rank_text else None, "score": score if found else None, "matched_alias": row.get("命中ID") or None}
-            if status in ("估计在榜", "模拟离榜") and not found:
-                state["status_estimate"] = "on" if status=="估计在榜" else "off"
+            if status_only or (status in ("估计在榜", "模拟离榜") and not found):
+                state["status_estimate"] = "on" if status in ("上榜", "估计在榜") else "off"
             if found and source_name in ("榜首回填", "全榜回填"):
                 state["recovery_source"] = "archived_board" if source_name=="全榜回填" else "first_place_name+first_place_score"
             snap["players"][pid] = state
