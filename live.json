@@ -1,5 +1,6 @@
 {
   "current_season": 10,
+  "archive_started_at": "2026-12-30T19:20:53+08:00",
   "snapshots": [
     {
       "captured_at": "2026-09-05T19:25:27+08:00",
@@ -56313,7 +56314,8 @@
           "found": false,
           "rank": null,
           "score": null,
-          "matched_alias": null
+          "matched_alias": null,
+          "status_estimate": "off"
         },
         "dayan": {
           "found": true,
@@ -56347,7 +56349,8 @@
           "found": false,
           "rank": null,
           "score": null,
-          "matched_alias": null
+          "matched_alias": null,
+          "status_estimate": "off"
         },
         "dayan": {
           "found": true,
@@ -56381,7 +56384,8 @@
           "found": false,
           "rank": null,
           "score": null,
-          "matched_alias": null
+          "matched_alias": null,
+          "status_estimate": "off"
         },
         "dayan": {
           "found": true,
@@ -56415,7 +56419,8 @@
           "found": false,
           "rank": null,
           "score": null,
-          "matched_alias": null
+          "matched_alias": null,
+          "status_estimate": "off"
         },
         "dayan": {
           "found": true,
@@ -56449,7 +56454,8 @@
           "found": false,
           "rank": null,
           "score": null,
-          "matched_alias": null
+          "matched_alias": null,
+          "status_estimate": "off"
         },
         "dayan": {
           "found": true,
@@ -56483,7 +56489,8 @@
           "found": false,
           "rank": null,
           "score": null,
-          "matched_alias": null
+          "matched_alias": null,
+          "status_estimate": "off"
         },
         "dayan": {
           "found": true,
@@ -56517,7 +56524,8 @@
           "found": false,
           "rank": null,
           "score": null,
-          "matched_alias": null
+          "matched_alias": null,
+          "status_estimate": "off"
         },
         "dayan": {
           "found": true,
@@ -56551,7 +56559,8 @@
           "found": false,
           "rank": null,
           "score": null,
-          "matched_alias": null
+          "matched_alias": null,
+          "status_estimate": "off"
         },
         "dayan": {
           "found": true,
@@ -56585,7 +56594,8 @@
           "found": false,
           "rank": null,
           "score": null,
-          "matched_alias": null
+          "matched_alias": null,
+          "status_estimate": "on"
         },
         "dayan": {
           "found": true,
@@ -56619,7 +56629,8 @@
           "found": false,
           "rank": null,
           "score": null,
-          "matched_alias": null
+          "matched_alias": null,
+          "status_estimate": "on"
         },
         "dayan": {
           "found": true,
@@ -56653,7 +56664,8 @@
           "found": false,
           "rank": null,
           "score": null,
-          "matched_alias": null
+          "matched_alias": null,
+          "status_estimate": "on"
         },
         "dayan": {
           "found": true,
@@ -56687,7 +56699,8 @@
           "found": false,
           "rank": null,
           "score": null,
-          "matched_alias": null
+          "matched_alias": null,
+          "status_estimate": "on"
         },
         "dayan": {
           "found": true,
@@ -56721,7 +56734,8 @@
           "found": false,
           "rank": null,
           "score": null,
-          "matched_alias": null
+          "matched_alias": null,
+          "status_estimate": "on"
         },
         "dayan": {
           "found": true,
@@ -56755,7 +56769,8 @@
           "found": false,
           "rank": null,
           "score": null,
-          "matched_alias": null
+          "matched_alias": null,
+          "status_estimate": "on"
         },
         "dayan": {
           "found": true,
@@ -56789,7 +56804,8 @@
           "found": false,
           "rank": null,
           "score": null,
-          "matched_alias": null
+          "matched_alias": null,
+          "status_estimate": "on"
         },
         "dayan": {
           "found": true,
@@ -56823,7 +56839,8 @@
           "found": false,
           "rank": null,
           "score": null,
-          "matched_alias": null
+          "matched_alias": null,
+          "status_estimate": "on"
         },
         "dayan": {
           "found": true,
@@ -56857,7 +56874,8 @@
           "found": false,
           "rank": null,
           "score": null,
-          "matched_alias": null
+          "matched_alias": null,
+          "status_estimate": "on"
         },
         "dayan": {
           "found": true,
@@ -56891,7 +56909,8 @@
           "found": false,
           "rank": null,
           "score": null,
-          "matched_alias": null
+          "matched_alias": null,
+          "status_estimate": "on"
         },
         "dayan": {
           "found": true,
@@ -56925,7 +56944,8 @@
           "found": false,
           "rank": null,
           "score": null,
-          "matched_alias": null
+          "matched_alias": null,
+          "status_estimate": "on"
         },
         "dayan": {
           "found": true,
@@ -56959,7 +56979,8 @@
           "found": false,
           "rank": null,
           "score": null,
-          "matched_alias": null
+          "matched_alias": null,
+          "status_estimate": "on"
         },
         "dayan": {
           "found": true,
@@ -56993,7 +57014,8 @@
           "found": false,
           "rank": null,
           "score": null,
-          "matched_alias": null
+          "matched_alias": null,
+          "status_estimate": "on"
         },
         "dayan": {
           "found": true,
@@ -57027,7 +57049,8 @@
           "found": false,
           "rank": null,
           "score": null,
-          "matched_alias": null
+          "matched_alias": null,
+          "status_estimate": "on"
         },
         "dayan": {
           "found": true,
@@ -57061,7 +57084,8 @@
           "found": false,
           "rank": null,
           "score": null,
-          "matched_alias": null
+          "matched_alias": null,
+          "status_estimate": "on"
         },
         "dayan": {
           "found": true,
@@ -57095,7 +57119,8 @@
           "found": false,
           "rank": null,
           "score": null,
-          "matched_alias": null
+          "matched_alias": null,
+          "status_estimate": "on"
         },
         "dayan": {
           "found": true,
@@ -57129,7 +57154,8 @@
           "found": false,
           "rank": null,
           "score": null,
-          "matched_alias": null
+          "matched_alias": null,
+          "status_estimate": "on"
         },
         "dayan": {
           "found": true,
@@ -57163,7 +57189,8 @@
           "found": false,
           "rank": null,
           "score": null,
-          "matched_alias": null
+          "matched_alias": null,
+          "status_estimate": "on"
         },
         "dayan": {
           "found": true,
@@ -57197,7 +57224,8 @@
           "found": false,
           "rank": null,
           "score": null,
-          "matched_alias": null
+          "matched_alias": null,
+          "status_estimate": "on"
         },
         "dayan": {
           "found": true,
@@ -57231,7 +57259,8 @@
           "found": false,
           "rank": null,
           "score": null,
-          "matched_alias": null
+          "matched_alias": null,
+          "status_estimate": "on"
         },
         "dayan": {
           "found": true,
@@ -57265,7 +57294,8 @@
           "found": false,
           "rank": null,
           "score": null,
-          "matched_alias": null
+          "matched_alias": null,
+          "status_estimate": "on"
         },
         "dayan": {
           "found": true,
@@ -57299,7 +57329,8 @@
           "found": false,
           "rank": null,
           "score": null,
-          "matched_alias": null
+          "matched_alias": null,
+          "status_estimate": "on"
         },
         "dayan": {
           "found": true,
@@ -57333,7 +57364,8 @@
           "found": false,
           "rank": null,
           "score": null,
-          "matched_alias": null
+          "matched_alias": null,
+          "status_estimate": "on"
         },
         "dayan": {
           "found": true,
@@ -57367,7 +57399,8 @@
           "found": false,
           "rank": null,
           "score": null,
-          "matched_alias": null
+          "matched_alias": null,
+          "status_estimate": "on"
         },
         "dayan": {
           "found": true,
@@ -57401,7 +57434,8 @@
           "found": false,
           "rank": null,
           "score": null,
-          "matched_alias": null
+          "matched_alias": null,
+          "status_estimate": "on"
         },
         "dayan": {
           "found": true,
@@ -57435,7 +57469,8 @@
           "found": false,
           "rank": null,
           "score": null,
-          "matched_alias": null
+          "matched_alias": null,
+          "status_estimate": "on"
         },
         "dayan": {
           "found": true,
@@ -57469,7 +57504,8 @@
           "found": false,
           "rank": null,
           "score": null,
-          "matched_alias": null
+          "matched_alias": null,
+          "status_estimate": "on"
         },
         "dayan": {
           "found": true,
@@ -57503,7 +57539,8 @@
           "found": false,
           "rank": null,
           "score": null,
-          "matched_alias": null
+          "matched_alias": null,
+          "status_estimate": "on"
         },
         "dayan": {
           "found": true,
@@ -57537,7 +57574,8 @@
           "found": false,
           "rank": null,
           "score": null,
-          "matched_alias": null
+          "matched_alias": null,
+          "status_estimate": "on"
         },
         "dayan": {
           "found": true,
@@ -57571,7 +57609,8 @@
           "found": false,
           "rank": null,
           "score": null,
-          "matched_alias": null
+          "matched_alias": null,
+          "status_estimate": "on"
         },
         "dayan": {
           "found": true,
@@ -57605,7 +57644,8 @@
           "found": false,
           "rank": null,
           "score": null,
-          "matched_alias": null
+          "matched_alias": null,
+          "status_estimate": "on"
         },
         "dayan": {
           "found": false,
@@ -57639,7 +57679,8 @@
           "found": false,
           "rank": null,
           "score": null,
-          "matched_alias": null
+          "matched_alias": null,
+          "status_estimate": "on"
         },
         "dayan": {
           "found": true,
@@ -57673,7 +57714,8 @@
           "found": false,
           "rank": null,
           "score": null,
-          "matched_alias": null
+          "matched_alias": null,
+          "status_estimate": "on"
         },
         "dayan": {
           "found": true,
@@ -57707,7 +57749,8 @@
           "found": false,
           "rank": null,
           "score": null,
-          "matched_alias": null
+          "matched_alias": null,
+          "status_estimate": "on"
         },
         "dayan": {
           "found": true,
@@ -57741,7 +57784,8 @@
           "found": false,
           "rank": null,
           "score": null,
-          "matched_alias": null
+          "matched_alias": null,
+          "status_estimate": "on"
         },
         "dayan": {
           "found": true,
@@ -57775,7 +57819,8 @@
           "found": false,
           "rank": null,
           "score": null,
-          "matched_alias": null
+          "matched_alias": null,
+          "status_estimate": "on"
         },
         "dayan": {
           "found": true,
@@ -57809,7 +57854,8 @@
           "found": false,
           "rank": null,
           "score": null,
-          "matched_alias": null
+          "matched_alias": null,
+          "status_estimate": "on"
         },
         "dayan": {
           "found": true,
@@ -57843,7 +57889,8 @@
           "found": false,
           "rank": null,
           "score": null,
-          "matched_alias": null
+          "matched_alias": null,
+          "status_estimate": "on"
         },
         "dayan": {
           "found": true,
@@ -57877,7 +57924,8 @@
           "found": false,
           "rank": null,
           "score": null,
-          "matched_alias": null
+          "matched_alias": null,
+          "status_estimate": "on"
         },
         "dayan": {
           "found": true,
@@ -57911,7 +57959,8 @@
           "found": false,
           "rank": null,
           "score": null,
-          "matched_alias": null
+          "matched_alias": null,
+          "status_estimate": "on"
         },
         "dayan": {
           "found": true,
@@ -57945,7 +57994,8 @@
           "found": false,
           "rank": null,
           "score": null,
-          "matched_alias": null
+          "matched_alias": null,
+          "status_estimate": "on"
         },
         "dayan": {
           "found": true,
@@ -57979,7 +58029,8 @@
           "found": false,
           "rank": null,
           "score": null,
-          "matched_alias": null
+          "matched_alias": null,
+          "status_estimate": "on"
         },
         "dayan": {
           "found": true,
@@ -58013,7 +58064,8 @@
           "found": false,
           "rank": null,
           "score": null,
-          "matched_alias": null
+          "matched_alias": null,
+          "status_estimate": "on"
         },
         "dayan": {
           "found": true,
@@ -58047,7 +58099,8 @@
           "found": false,
           "rank": null,
           "score": null,
-          "matched_alias": null
+          "matched_alias": null,
+          "status_estimate": "on"
         },
         "dayan": {
           "found": true,
@@ -58081,7 +58134,8 @@
           "found": false,
           "rank": null,
           "score": null,
-          "matched_alias": null
+          "matched_alias": null,
+          "status_estimate": "on"
         },
         "dayan": {
           "found": true,
@@ -58115,7 +58169,8 @@
           "found": false,
           "rank": null,
           "score": null,
-          "matched_alias": null
+          "matched_alias": null,
+          "status_estimate": "on"
         },
         "dayan": {
           "found": true,
@@ -58149,7 +58204,8 @@
           "found": false,
           "rank": null,
           "score": null,
-          "matched_alias": null
+          "matched_alias": null,
+          "status_estimate": "on"
         },
         "dayan": {
           "found": true,
@@ -58183,7 +58239,8 @@
           "found": false,
           "rank": null,
           "score": null,
-          "matched_alias": null
+          "matched_alias": null,
+          "status_estimate": "on"
         },
         "dayan": {
           "found": true,
@@ -58217,7 +58274,8 @@
           "found": false,
           "rank": null,
           "score": null,
-          "matched_alias": null
+          "matched_alias": null,
+          "status_estimate": "on"
         },
         "dayan": {
           "found": true,
@@ -58251,7 +58309,8 @@
           "found": false,
           "rank": null,
           "score": null,
-          "matched_alias": null
+          "matched_alias": null,
+          "status_estimate": "on"
         },
         "dayan": {
           "found": true,
@@ -58285,7 +58344,8 @@
           "found": false,
           "rank": null,
           "score": null,
-          "matched_alias": null
+          "matched_alias": null,
+          "status_estimate": "on"
         },
         "dayan": {
           "found": true,
@@ -58319,7 +58379,8 @@
           "found": false,
           "rank": null,
           "score": null,
-          "matched_alias": null
+          "matched_alias": null,
+          "status_estimate": "on"
         },
         "dayan": {
           "found": true,
@@ -58353,7 +58414,8 @@
           "found": false,
           "rank": null,
           "score": null,
-          "matched_alias": null
+          "matched_alias": null,
+          "status_estimate": "on"
         },
         "dayan": {
           "found": true,
@@ -58387,7 +58449,8 @@
           "found": false,
           "rank": null,
           "score": null,
-          "matched_alias": null
+          "matched_alias": null,
+          "status_estimate": "on"
         },
         "dayan": {
           "found": true,
@@ -58421,7 +58484,8 @@
           "found": false,
           "rank": null,
           "score": null,
-          "matched_alias": null
+          "matched_alias": null,
+          "status_estimate": "on"
         },
         "dayan": {
           "found": true,
@@ -58455,7 +58519,8 @@
           "found": false,
           "rank": null,
           "score": null,
-          "matched_alias": null
+          "matched_alias": null,
+          "status_estimate": "on"
         },
         "dayan": {
           "found": true,
@@ -58489,7 +58554,8 @@
           "found": false,
           "rank": null,
           "score": null,
-          "matched_alias": null
+          "matched_alias": null,
+          "status_estimate": "on"
         },
         "dayan": {
           "found": true,
@@ -58523,7 +58589,8 @@
           "found": false,
           "rank": null,
           "score": null,
-          "matched_alias": null
+          "matched_alias": null,
+          "status_estimate": "on"
         },
         "dayan": {
           "found": true,
@@ -58557,7 +58624,8 @@
           "found": false,
           "rank": null,
           "score": null,
-          "matched_alias": null
+          "matched_alias": null,
+          "status_estimate": "on"
         },
         "dayan": {
           "found": true,
@@ -58591,7 +58659,8 @@
           "found": false,
           "rank": null,
           "score": null,
-          "matched_alias": null
+          "matched_alias": null,
+          "status_estimate": "on"
         },
         "dayan": {
           "found": true,
@@ -58625,7 +58694,8 @@
           "found": false,
           "rank": null,
           "score": null,
-          "matched_alias": null
+          "matched_alias": null,
+          "status_estimate": "on"
         },
         "dayan": {
           "found": true,
@@ -58659,7 +58729,8 @@
           "found": false,
           "rank": null,
           "score": null,
-          "matched_alias": null
+          "matched_alias": null,
+          "status_estimate": "on"
         },
         "dayan": {
           "found": true,
@@ -58693,7 +58764,8 @@
           "found": false,
           "rank": null,
           "score": null,
-          "matched_alias": null
+          "matched_alias": null,
+          "status_estimate": "on"
         },
         "dayan": {
           "found": true,
@@ -58727,7 +58799,8 @@
           "found": false,
           "rank": null,
           "score": null,
-          "matched_alias": null
+          "matched_alias": null,
+          "status_estimate": "on"
         },
         "dayan": {
           "found": true,
@@ -58761,7 +58834,8 @@
           "found": false,
           "rank": null,
           "score": null,
-          "matched_alias": null
+          "matched_alias": null,
+          "status_estimate": "on"
         },
         "dayan": {
           "found": true,
@@ -58792,10 +58866,12 @@
           "matched_alias": null
         },
         "zangmu": {
-          "found": false,
-          "rank": null,
-          "score": null,
-          "matched_alias": null
+          "found": true,
+          "rank": 1,
+          "score": 8765,
+          "matched_alias": "最后一支彩笔",
+          "recovery_source": "first_place_name+first_place_score",
+          "recovered_at": "2026-12-30T19:47:22+08:00"
         },
         "dayan": {
           "found": true,
@@ -58826,10 +58902,12 @@
           "matched_alias": null
         },
         "zangmu": {
-          "found": false,
-          "rank": null,
-          "score": null,
-          "matched_alias": null
+          "found": true,
+          "rank": 1,
+          "score": 8765,
+          "matched_alias": "最后一支彩笔",
+          "recovery_source": "first_place_name+first_place_score",
+          "recovered_at": "2026-12-30T19:47:22+08:00"
         },
         "dayan": {
           "found": true,
@@ -58860,10 +58938,12 @@
           "matched_alias": null
         },
         "zangmu": {
-          "found": false,
-          "rank": null,
-          "score": null,
-          "matched_alias": null
+          "found": true,
+          "rank": 1,
+          "score": 8765,
+          "matched_alias": "最后一支彩笔",
+          "recovery_source": "first_place_name+first_place_score",
+          "recovered_at": "2026-12-30T19:47:22+08:00"
         },
         "dayan": {
           "found": true,
@@ -58894,10 +58974,12 @@
           "matched_alias": null
         },
         "zangmu": {
-          "found": false,
-          "rank": null,
-          "score": null,
-          "matched_alias": null
+          "found": true,
+          "rank": 1,
+          "score": 9088,
+          "matched_alias": "最后一支彩笔",
+          "recovery_source": "first_place_name+first_place_score",
+          "recovered_at": "2026-12-30T19:47:22+08:00"
         },
         "dayan": {
           "found": true,
@@ -58928,10 +59010,12 @@
           "matched_alias": null
         },
         "zangmu": {
-          "found": false,
-          "rank": null,
-          "score": null,
-          "matched_alias": null
+          "found": true,
+          "rank": 1,
+          "score": 9088,
+          "matched_alias": "最后一支彩笔",
+          "recovery_source": "first_place_name+first_place_score",
+          "recovered_at": "2026-12-30T19:47:22+08:00"
         },
         "dayan": {
           "found": true,
@@ -58962,10 +59046,12 @@
           "matched_alias": null
         },
         "zangmu": {
-          "found": false,
-          "rank": null,
-          "score": null,
-          "matched_alias": null
+          "found": true,
+          "rank": 1,
+          "score": 9088,
+          "matched_alias": "最后一支彩笔",
+          "recovery_source": "first_place_name+first_place_score",
+          "recovered_at": "2026-12-30T19:47:22+08:00"
         },
         "dayan": {
           "found": true,
@@ -58996,10 +59082,12 @@
           "matched_alias": null
         },
         "zangmu": {
-          "found": false,
-          "rank": null,
-          "score": null,
-          "matched_alias": null
+          "found": true,
+          "rank": 1,
+          "score": 9088,
+          "matched_alias": "最后一支彩笔",
+          "recovery_source": "first_place_name+first_place_score",
+          "recovered_at": "2026-12-30T19:47:22+08:00"
         },
         "dayan": {
           "found": true,
@@ -59030,10 +59118,12 @@
           "matched_alias": null
         },
         "zangmu": {
-          "found": false,
-          "rank": null,
-          "score": null,
-          "matched_alias": null
+          "found": true,
+          "rank": 1,
+          "score": 9088,
+          "matched_alias": "最后一支彩笔",
+          "recovery_source": "first_place_name+first_place_score",
+          "recovered_at": "2026-12-30T19:47:22+08:00"
         },
         "dayan": {
           "found": true,
@@ -59064,10 +59154,12 @@
           "matched_alias": null
         },
         "zangmu": {
-          "found": false,
-          "rank": null,
-          "score": null,
-          "matched_alias": null
+          "found": true,
+          "rank": 1,
+          "score": 9088,
+          "matched_alias": "最后一支彩笔",
+          "recovery_source": "first_place_name+first_place_score",
+          "recovered_at": "2026-12-30T19:47:22+08:00"
         },
         "dayan": {
           "found": true,
@@ -59098,10 +59190,12 @@
           "matched_alias": "一本正经的稻哥"
         },
         "zangmu": {
-          "found": false,
-          "rank": null,
-          "score": null,
-          "matched_alias": null
+          "found": true,
+          "rank": 1,
+          "score": 9088,
+          "matched_alias": "最后一支彩笔",
+          "recovery_source": "first_place_name+first_place_score",
+          "recovered_at": "2026-12-30T19:47:22+08:00"
         },
         "dayan": {
           "found": true,
@@ -59132,10 +59226,12 @@
           "matched_alias": "一本正经的稻哥"
         },
         "zangmu": {
-          "found": false,
-          "rank": null,
-          "score": null,
-          "matched_alias": null
+          "found": true,
+          "rank": 1,
+          "score": 9088,
+          "matched_alias": "最后一支彩笔",
+          "recovery_source": "first_place_name+first_place_score",
+          "recovered_at": "2026-12-30T19:47:22+08:00"
         },
         "dayan": {
           "found": true,
@@ -59166,10 +59262,12 @@
           "matched_alias": null
         },
         "zangmu": {
-          "found": false,
-          "rank": null,
-          "score": null,
-          "matched_alias": null
+          "found": true,
+          "rank": 1,
+          "score": 9088,
+          "matched_alias": "最后一支彩笔",
+          "recovery_source": "first_place_name+first_place_score",
+          "recovered_at": "2026-12-30T19:47:22+08:00"
         },
         "dayan": {
           "found": true,
@@ -59200,10 +59298,12 @@
           "matched_alias": null
         },
         "zangmu": {
-          "found": false,
-          "rank": null,
-          "score": null,
-          "matched_alias": null
+          "found": true,
+          "rank": 1,
+          "score": 9088,
+          "matched_alias": "最后一支彩笔",
+          "recovery_source": "first_place_name+first_place_score",
+          "recovered_at": "2026-12-30T19:47:22+08:00"
         },
         "dayan": {
           "found": true,
@@ -59234,10 +59334,12 @@
           "matched_alias": null
         },
         "zangmu": {
-          "found": false,
-          "rank": null,
-          "score": null,
-          "matched_alias": null
+          "found": true,
+          "rank": 1,
+          "score": 9088,
+          "matched_alias": "最后一支彩笔",
+          "recovery_source": "first_place_name+first_place_score",
+          "recovered_at": "2026-12-30T19:47:22+08:00"
         },
         "dayan": {
           "found": true,
@@ -59268,10 +59370,12 @@
           "matched_alias": null
         },
         "zangmu": {
-          "found": false,
-          "rank": null,
-          "score": null,
-          "matched_alias": null
+          "found": true,
+          "rank": 1,
+          "score": 9088,
+          "matched_alias": "最后一支彩笔",
+          "recovery_source": "first_place_name+first_place_score",
+          "recovered_at": "2026-12-30T19:47:22+08:00"
         },
         "dayan": {
           "found": true,
@@ -59302,10 +59406,12 @@
           "matched_alias": null
         },
         "zangmu": {
-          "found": false,
-          "rank": null,
-          "score": null,
-          "matched_alias": null
+          "found": true,
+          "rank": 1,
+          "score": 9088,
+          "matched_alias": "最后一支彩笔",
+          "recovery_source": "first_place_name+first_place_score",
+          "recovered_at": "2026-12-30T19:47:22+08:00"
         },
         "dayan": {
           "found": true,
@@ -59336,10 +59442,12 @@
           "matched_alias": null
         },
         "zangmu": {
-          "found": false,
-          "rank": null,
-          "score": null,
-          "matched_alias": null
+          "found": true,
+          "rank": 1,
+          "score": 9088,
+          "matched_alias": "最后一支彩笔",
+          "recovery_source": "first_place_name+first_place_score",
+          "recovered_at": "2026-12-30T19:47:22+08:00"
         },
         "dayan": {
           "found": true,
@@ -59370,10 +59478,12 @@
           "matched_alias": null
         },
         "zangmu": {
-          "found": false,
-          "rank": null,
-          "score": null,
-          "matched_alias": null
+          "found": true,
+          "rank": 1,
+          "score": 9088,
+          "matched_alias": "最后一支彩笔",
+          "recovery_source": "first_place_name+first_place_score",
+          "recovered_at": "2026-12-30T19:47:22+08:00"
         },
         "dayan": {
           "found": true,
@@ -59404,10 +59514,12 @@
           "matched_alias": null
         },
         "zangmu": {
-          "found": false,
-          "rank": null,
-          "score": null,
-          "matched_alias": null
+          "found": true,
+          "rank": 1,
+          "score": 9088,
+          "matched_alias": "最后一支彩笔",
+          "recovery_source": "first_place_name+first_place_score",
+          "recovered_at": "2026-12-30T19:47:22+08:00"
         },
         "dayan": {
           "found": true,
@@ -59438,10 +59550,12 @@
           "matched_alias": null
         },
         "zangmu": {
-          "found": false,
-          "rank": null,
-          "score": null,
-          "matched_alias": null
+          "found": true,
+          "rank": 1,
+          "score": 9088,
+          "matched_alias": "最后一支彩笔",
+          "recovery_source": "first_place_name+first_place_score",
+          "recovered_at": "2026-12-30T19:47:22+08:00"
         },
         "dayan": {
           "found": true,
@@ -59472,10 +59586,12 @@
           "matched_alias": null
         },
         "zangmu": {
-          "found": false,
-          "rank": null,
-          "score": null,
-          "matched_alias": null
+          "found": true,
+          "rank": 1,
+          "score": 9088,
+          "matched_alias": "最后一支彩笔",
+          "recovery_source": "first_place_name+first_place_score",
+          "recovered_at": "2026-12-30T19:47:22+08:00"
         },
         "dayan": {
           "found": true,
@@ -59506,10 +59622,12 @@
           "matched_alias": null
         },
         "zangmu": {
-          "found": false,
-          "rank": null,
-          "score": null,
-          "matched_alias": null
+          "found": true,
+          "rank": 1,
+          "score": 9088,
+          "matched_alias": "最后一支彩笔",
+          "recovery_source": "first_place_name+first_place_score",
+          "recovered_at": "2026-12-30T19:47:22+08:00"
         },
         "dayan": {
           "found": true,
@@ -59540,10 +59658,12 @@
           "matched_alias": null
         },
         "zangmu": {
-          "found": false,
-          "rank": null,
-          "score": null,
-          "matched_alias": null
+          "found": true,
+          "rank": 1,
+          "score": 9088,
+          "matched_alias": "最后一支彩笔",
+          "recovery_source": "first_place_name+first_place_score",
+          "recovered_at": "2026-12-30T19:47:22+08:00"
         },
         "dayan": {
           "found": true,
@@ -59574,10 +59694,12 @@
           "matched_alias": null
         },
         "zangmu": {
-          "found": false,
-          "rank": null,
-          "score": null,
-          "matched_alias": null
+          "found": true,
+          "rank": 1,
+          "score": 9088,
+          "matched_alias": "最后一支彩笔",
+          "recovery_source": "first_place_name+first_place_score",
+          "recovered_at": "2026-12-30T19:47:22+08:00"
         },
         "dayan": {
           "found": true,
@@ -59608,10 +59730,12 @@
           "matched_alias": null
         },
         "zangmu": {
-          "found": false,
-          "rank": null,
-          "score": null,
-          "matched_alias": null
+          "found": true,
+          "rank": 1,
+          "score": 9088,
+          "matched_alias": "最后一支彩笔",
+          "recovery_source": "first_place_name+first_place_score",
+          "recovered_at": "2026-12-30T19:47:22+08:00"
         },
         "dayan": {
           "found": true,
@@ -59642,10 +59766,12 @@
           "matched_alias": null
         },
         "zangmu": {
-          "found": false,
-          "rank": null,
-          "score": null,
-          "matched_alias": null
+          "found": true,
+          "rank": 1,
+          "score": 9088,
+          "matched_alias": "最后一支彩笔",
+          "recovery_source": "first_place_name+first_place_score",
+          "recovered_at": "2026-12-30T19:47:22+08:00"
         },
         "dayan": {
           "found": true,
@@ -59676,10 +59802,12 @@
           "matched_alias": "一本正经的稻哥"
         },
         "zangmu": {
-          "found": false,
-          "rank": null,
-          "score": null,
-          "matched_alias": null
+          "found": true,
+          "rank": 1,
+          "score": 9088,
+          "matched_alias": "最后一支彩笔",
+          "recovery_source": "first_place_name+first_place_score",
+          "recovered_at": "2026-12-30T19:47:22+08:00"
         },
         "dayan": {
           "found": true,
@@ -59710,10 +59838,12 @@
           "matched_alias": null
         },
         "zangmu": {
-          "found": false,
-          "rank": null,
-          "score": null,
-          "matched_alias": null
+          "found": true,
+          "rank": 1,
+          "score": 9088,
+          "matched_alias": "最后一支彩笔",
+          "recovery_source": "first_place_name+first_place_score",
+          "recovered_at": "2026-12-30T19:47:22+08:00"
         },
         "dayan": {
           "found": true,
@@ -59744,10 +59874,12 @@
           "matched_alias": null
         },
         "zangmu": {
-          "found": false,
-          "rank": null,
-          "score": null,
-          "matched_alias": null
+          "found": true,
+          "rank": 1,
+          "score": 9088,
+          "matched_alias": "最后一支彩笔",
+          "recovery_source": "first_place_name+first_place_score",
+          "recovered_at": "2026-12-30T19:47:22+08:00"
         },
         "dayan": {
           "found": true,
@@ -59778,10 +59910,12 @@
           "matched_alias": null
         },
         "zangmu": {
-          "found": false,
-          "rank": null,
-          "score": null,
-          "matched_alias": null
+          "found": true,
+          "rank": 1,
+          "score": 9088,
+          "matched_alias": "最后一支彩笔",
+          "recovery_source": "first_place_name+first_place_score",
+          "recovered_at": "2026-12-30T19:47:22+08:00"
         },
         "dayan": {
           "found": true,
@@ -59812,10 +59946,12 @@
           "matched_alias": null
         },
         "zangmu": {
-          "found": false,
-          "rank": null,
-          "score": null,
-          "matched_alias": null
+          "found": true,
+          "rank": 1,
+          "score": 9088,
+          "matched_alias": "最后一支彩笔",
+          "recovery_source": "first_place_name+first_place_score",
+          "recovered_at": "2026-12-30T19:47:22+08:00"
         },
         "dayan": {
           "found": true,
@@ -59846,10 +59982,12 @@
           "matched_alias": null
         },
         "zangmu": {
-          "found": false,
-          "rank": null,
-          "score": null,
-          "matched_alias": null
+          "found": true,
+          "rank": 1,
+          "score": 9088,
+          "matched_alias": "最后一支彩笔",
+          "recovery_source": "first_place_name+first_place_score",
+          "recovered_at": "2026-12-30T19:47:22+08:00"
         },
         "dayan": {
           "found": true,
@@ -59880,10 +60018,12 @@
           "matched_alias": null
         },
         "zangmu": {
-          "found": false,
-          "rank": null,
-          "score": null,
-          "matched_alias": null
+          "found": true,
+          "rank": 1,
+          "score": 9088,
+          "matched_alias": "最后一支彩笔",
+          "recovery_source": "first_place_name+first_place_score",
+          "recovered_at": "2026-12-30T19:47:22+08:00"
         },
         "dayan": {
           "found": true,
@@ -59914,10 +60054,12 @@
           "matched_alias": null
         },
         "zangmu": {
-          "found": false,
-          "rank": null,
-          "score": null,
-          "matched_alias": null
+          "found": true,
+          "rank": 1,
+          "score": 9088,
+          "matched_alias": "最后一支彩笔",
+          "recovery_source": "first_place_name+first_place_score",
+          "recovered_at": "2026-12-30T19:47:22+08:00"
         },
         "dayan": {
           "found": true,
@@ -59948,10 +60090,12 @@
           "matched_alias": null
         },
         "zangmu": {
-          "found": false,
-          "rank": null,
-          "score": null,
-          "matched_alias": null
+          "found": true,
+          "rank": 1,
+          "score": 9088,
+          "matched_alias": "最后一支彩笔",
+          "recovery_source": "first_place_name+first_place_score",
+          "recovered_at": "2026-12-30T19:47:22+08:00"
         },
         "dayan": {
           "found": true,
@@ -59982,10 +60126,12 @@
           "matched_alias": null
         },
         "zangmu": {
-          "found": false,
-          "rank": null,
-          "score": null,
-          "matched_alias": null
+          "found": true,
+          "rank": 1,
+          "score": 9088,
+          "matched_alias": "最后一支彩笔",
+          "recovery_source": "first_place_name+first_place_score",
+          "recovered_at": "2026-12-30T19:47:22+08:00"
         },
         "dayan": {
           "found": true,
@@ -60016,10 +60162,12 @@
           "matched_alias": null
         },
         "zangmu": {
-          "found": false,
-          "rank": null,
-          "score": null,
-          "matched_alias": null
+          "found": true,
+          "rank": 1,
+          "score": 9088,
+          "matched_alias": "最后一支彩笔",
+          "recovery_source": "first_place_name+first_place_score",
+          "recovered_at": "2026-12-30T19:47:22+08:00"
         },
         "dayan": {
           "found": true,
@@ -60050,10 +60198,12 @@
           "matched_alias": null
         },
         "zangmu": {
-          "found": false,
-          "rank": null,
-          "score": null,
-          "matched_alias": null
+          "found": true,
+          "rank": 1,
+          "score": 9088,
+          "matched_alias": "最后一支彩笔",
+          "recovery_source": "first_place_name+first_place_score",
+          "recovered_at": "2026-12-30T19:47:22+08:00"
         },
         "dayan": {
           "found": true,
@@ -60084,10 +60234,12 @@
           "matched_alias": null
         },
         "zangmu": {
-          "found": false,
-          "rank": null,
-          "score": null,
-          "matched_alias": null
+          "found": true,
+          "rank": 1,
+          "score": 9088,
+          "matched_alias": "最后一支彩笔",
+          "recovery_source": "first_place_name+first_place_score",
+          "recovered_at": "2026-12-30T19:47:22+08:00"
         },
         "dayan": {
           "found": true,
@@ -60118,10 +60270,12 @@
           "matched_alias": null
         },
         "zangmu": {
-          "found": false,
-          "rank": null,
-          "score": null,
-          "matched_alias": null
+          "found": true,
+          "rank": 1,
+          "score": 9088,
+          "matched_alias": "最后一支彩笔",
+          "recovery_source": "first_place_name+first_place_score",
+          "recovered_at": "2026-12-30T19:47:22+08:00"
         },
         "dayan": {
           "found": true,
@@ -60152,10 +60306,12 @@
           "matched_alias": null
         },
         "zangmu": {
-          "found": false,
-          "rank": null,
-          "score": null,
-          "matched_alias": null
+          "found": true,
+          "rank": 1,
+          "score": 9088,
+          "matched_alias": "最后一支彩笔",
+          "recovery_source": "first_place_name+first_place_score",
+          "recovered_at": "2026-12-30T19:47:22+08:00"
         },
         "dayan": {
           "found": true,
@@ -60186,10 +60342,12 @@
           "matched_alias": null
         },
         "zangmu": {
-          "found": false,
-          "rank": null,
-          "score": null,
-          "matched_alias": null
+          "found": true,
+          "rank": 1,
+          "score": 9088,
+          "matched_alias": "最后一支彩笔",
+          "recovery_source": "first_place_name+first_place_score",
+          "recovered_at": "2026-12-30T19:47:22+08:00"
         },
         "dayan": {
           "found": true,
@@ -60220,10 +60378,12 @@
           "matched_alias": null
         },
         "zangmu": {
-          "found": false,
-          "rank": null,
-          "score": null,
-          "matched_alias": null
+          "found": true,
+          "rank": 1,
+          "score": 9088,
+          "matched_alias": "最后一支彩笔",
+          "recovery_source": "first_place_name+first_place_score",
+          "recovered_at": "2026-12-30T19:47:22+08:00"
         },
         "dayan": {
           "found": true,
@@ -60254,10 +60414,12 @@
           "matched_alias": null
         },
         "zangmu": {
-          "found": false,
-          "rank": null,
-          "score": null,
-          "matched_alias": null
+          "found": true,
+          "rank": 1,
+          "score": 9088,
+          "matched_alias": "最后一支彩笔",
+          "recovery_source": "first_place_name+first_place_score",
+          "recovered_at": "2026-12-30T19:47:22+08:00"
         },
         "dayan": {
           "found": true,
@@ -60288,10 +60450,12 @@
           "matched_alias": null
         },
         "zangmu": {
-          "found": false,
-          "rank": null,
-          "score": null,
-          "matched_alias": null
+          "found": true,
+          "rank": 1,
+          "score": 9088,
+          "matched_alias": "最后一支彩笔",
+          "recovery_source": "first_place_name+first_place_score",
+          "recovered_at": "2026-12-30T19:47:22+08:00"
         },
         "dayan": {
           "found": true,
@@ -60322,10 +60486,12 @@
           "matched_alias": null
         },
         "zangmu": {
-          "found": false,
-          "rank": null,
-          "score": null,
-          "matched_alias": null
+          "found": true,
+          "rank": 1,
+          "score": 9088,
+          "matched_alias": "最后一支彩笔",
+          "recovery_source": "first_place_name+first_place_score",
+          "recovered_at": "2026-12-30T19:47:22+08:00"
         },
         "dayan": {
           "found": true,
@@ -60356,10 +60522,12 @@
           "matched_alias": null
         },
         "zangmu": {
-          "found": false,
-          "rank": null,
-          "score": null,
-          "matched_alias": null
+          "found": true,
+          "rank": 1,
+          "score": 9088,
+          "matched_alias": "最后一支彩笔",
+          "recovery_source": "first_place_name+first_place_score",
+          "recovered_at": "2026-12-30T19:47:22+08:00"
         },
         "dayan": {
           "found": true,
@@ -60390,10 +60558,12 @@
           "matched_alias": null
         },
         "zangmu": {
-          "found": false,
-          "rank": null,
-          "score": null,
-          "matched_alias": null
+          "found": true,
+          "rank": 1,
+          "score": 9088,
+          "matched_alias": "最后一支彩笔",
+          "recovery_source": "first_place_name+first_place_score",
+          "recovered_at": "2026-12-30T19:47:22+08:00"
         },
         "dayan": {
           "found": true,
@@ -60424,10 +60594,12 @@
           "matched_alias": null
         },
         "zangmu": {
-          "found": false,
-          "rank": null,
-          "score": null,
-          "matched_alias": null
+          "found": true,
+          "rank": 1,
+          "score": 9088,
+          "matched_alias": "最后一支彩笔",
+          "recovery_source": "first_place_name+first_place_score",
+          "recovered_at": "2026-12-30T19:47:22+08:00"
         },
         "dayan": {
           "found": true,
@@ -60458,10 +60630,12 @@
           "matched_alias": null
         },
         "zangmu": {
-          "found": false,
-          "rank": null,
-          "score": null,
-          "matched_alias": null
+          "found": true,
+          "rank": 1,
+          "score": 9088,
+          "matched_alias": "最后一支彩笔",
+          "recovery_source": "first_place_name+first_place_score",
+          "recovered_at": "2026-12-30T19:47:22+08:00"
         },
         "dayan": {
           "found": true,
@@ -60492,10 +60666,12 @@
           "matched_alias": null
         },
         "zangmu": {
-          "found": false,
-          "rank": null,
-          "score": null,
-          "matched_alias": null
+          "found": true,
+          "rank": 1,
+          "score": 9088,
+          "matched_alias": "最后一支彩笔",
+          "recovery_source": "first_place_name+first_place_score",
+          "recovered_at": "2026-12-30T19:47:22+08:00"
         },
         "dayan": {
           "found": true,
@@ -60526,10 +60702,12 @@
           "matched_alias": null
         },
         "zangmu": {
-          "found": false,
-          "rank": null,
-          "score": null,
-          "matched_alias": null
+          "found": true,
+          "rank": 1,
+          "score": 9088,
+          "matched_alias": "最后一支彩笔",
+          "recovery_source": "first_place_name+first_place_score",
+          "recovered_at": "2026-12-30T19:47:22+08:00"
         },
         "dayan": {
           "found": true,
@@ -60560,10 +60738,12 @@
           "matched_alias": null
         },
         "zangmu": {
-          "found": false,
-          "rank": null,
-          "score": null,
-          "matched_alias": null
+          "found": true,
+          "rank": 1,
+          "score": 9088,
+          "matched_alias": "最后一支彩笔",
+          "recovery_source": "first_place_name+first_place_score",
+          "recovered_at": "2026-12-30T19:47:22+08:00"
         },
         "dayan": {
           "found": true,
@@ -60594,10 +60774,12 @@
           "matched_alias": null
         },
         "zangmu": {
-          "found": false,
-          "rank": null,
-          "score": null,
-          "matched_alias": null
+          "found": true,
+          "rank": 1,
+          "score": 9088,
+          "matched_alias": "最后一支彩笔",
+          "recovery_source": "first_place_name+first_place_score",
+          "recovered_at": "2026-12-30T19:47:22+08:00"
         },
         "dayan": {
           "found": true,
@@ -60628,10 +60810,12 @@
           "matched_alias": null
         },
         "zangmu": {
-          "found": false,
-          "rank": null,
-          "score": null,
-          "matched_alias": null
+          "found": true,
+          "rank": 1,
+          "score": 9088,
+          "matched_alias": "最后一支彩笔",
+          "recovery_source": "first_place_name+first_place_score",
+          "recovered_at": "2026-12-30T19:47:22+08:00"
         },
         "dayan": {
           "found": true,
@@ -60662,10 +60846,12 @@
           "matched_alias": null
         },
         "zangmu": {
-          "found": false,
-          "rank": null,
-          "score": null,
-          "matched_alias": null
+          "found": true,
+          "rank": 1,
+          "score": 9088,
+          "matched_alias": "最后一支彩笔",
+          "recovery_source": "first_place_name+first_place_score",
+          "recovered_at": "2026-12-30T19:47:22+08:00"
         },
         "dayan": {
           "found": true,
@@ -60696,10 +60882,12 @@
           "matched_alias": null
         },
         "zangmu": {
-          "found": false,
-          "rank": null,
-          "score": null,
-          "matched_alias": null
+          "found": true,
+          "rank": 1,
+          "score": 9088,
+          "matched_alias": "最后一支彩笔",
+          "recovery_source": "first_place_name+first_place_score",
+          "recovered_at": "2026-12-30T19:47:22+08:00"
         },
         "dayan": {
           "found": true,
@@ -60730,10 +60918,12 @@
           "matched_alias": null
         },
         "zangmu": {
-          "found": false,
-          "rank": null,
-          "score": null,
-          "matched_alias": null
+          "found": true,
+          "rank": 1,
+          "score": 9088,
+          "matched_alias": "最后一支彩笔",
+          "recovery_source": "first_place_name+first_place_score",
+          "recovered_at": "2026-12-30T19:47:22+08:00"
         },
         "dayan": {
           "found": true,
@@ -60764,10 +60954,12 @@
           "matched_alias": null
         },
         "zangmu": {
-          "found": false,
-          "rank": null,
-          "score": null,
-          "matched_alias": null
+          "found": true,
+          "rank": 1,
+          "score": 9088,
+          "matched_alias": "最后一支彩笔",
+          "recovery_source": "first_place_name+first_place_score",
+          "recovered_at": "2026-12-30T19:47:22+08:00"
         },
         "dayan": {
           "found": true,
@@ -60798,10 +60990,12 @@
           "matched_alias": null
         },
         "zangmu": {
-          "found": false,
-          "rank": null,
-          "score": null,
-          "matched_alias": null
+          "found": true,
+          "rank": 1,
+          "score": 9088,
+          "matched_alias": "最后一支彩笔",
+          "recovery_source": "first_place_name+first_place_score",
+          "recovered_at": "2026-12-30T19:47:22+08:00"
         },
         "dayan": {
           "found": true,
@@ -60832,10 +61026,12 @@
           "matched_alias": null
         },
         "zangmu": {
-          "found": false,
-          "rank": null,
-          "score": null,
-          "matched_alias": null
+          "found": true,
+          "rank": 1,
+          "score": 9088,
+          "matched_alias": "最后一支彩笔",
+          "recovery_source": "first_place_name+first_place_score",
+          "recovered_at": "2026-12-30T19:47:22+08:00"
         },
         "dayan": {
           "found": true,
@@ -60866,10 +61062,12 @@
           "matched_alias": null
         },
         "zangmu": {
-          "found": false,
-          "rank": null,
-          "score": null,
-          "matched_alias": null
+          "found": true,
+          "rank": 1,
+          "score": 9088,
+          "matched_alias": "最后一支彩笔",
+          "recovery_source": "first_place_name+first_place_score",
+          "recovered_at": "2026-12-30T19:47:22+08:00"
         },
         "dayan": {
           "found": true,
@@ -60900,10 +61098,12 @@
           "matched_alias": null
         },
         "zangmu": {
-          "found": false,
-          "rank": null,
-          "score": null,
-          "matched_alias": null
+          "found": true,
+          "rank": 1,
+          "score": 9088,
+          "matched_alias": "最后一支彩笔",
+          "recovery_source": "first_place_name+first_place_score",
+          "recovered_at": "2026-12-30T19:47:22+08:00"
         },
         "dayan": {
           "found": true,
@@ -60934,10 +61134,12 @@
           "matched_alias": null
         },
         "zangmu": {
-          "found": false,
-          "rank": null,
-          "score": null,
-          "matched_alias": null
+          "found": true,
+          "rank": 1,
+          "score": 9088,
+          "matched_alias": "最后一支彩笔",
+          "recovery_source": "first_place_name+first_place_score",
+          "recovered_at": "2026-12-30T19:47:22+08:00"
         },
         "dayan": {
           "found": true,
@@ -60971,7 +61173,8 @@
           "found": false,
           "rank": null,
           "score": null,
-          "matched_alias": null
+          "matched_alias": null,
+          "status_estimate": "on"
         },
         "dayan": {
           "found": true,
@@ -61005,7 +61208,8 @@
           "found": false,
           "rank": null,
           "score": null,
-          "matched_alias": null
+          "matched_alias": null,
+          "status_estimate": "on"
         },
         "dayan": {
           "found": true,
@@ -61039,7 +61243,8 @@
           "found": false,
           "rank": null,
           "score": null,
-          "matched_alias": null
+          "matched_alias": null,
+          "status_estimate": "on"
         },
         "dayan": {
           "found": true,
@@ -61073,7 +61278,8 @@
           "found": false,
           "rank": null,
           "score": null,
-          "matched_alias": null
+          "matched_alias": null,
+          "status_estimate": "on"
         },
         "dayan": {
           "found": true,
@@ -61107,7 +61313,8 @@
           "found": false,
           "rank": null,
           "score": null,
-          "matched_alias": null
+          "matched_alias": null,
+          "status_estimate": "on"
         },
         "dayan": {
           "found": true,
@@ -61141,7 +61348,8 @@
           "found": false,
           "rank": null,
           "score": null,
-          "matched_alias": null
+          "matched_alias": null,
+          "status_estimate": "on"
         },
         "dayan": {
           "found": true,
@@ -61175,7 +61383,8 @@
           "found": false,
           "rank": null,
           "score": null,
-          "matched_alias": null
+          "matched_alias": null,
+          "status_estimate": "on"
         },
         "dayan": {
           "found": true,
@@ -61209,7 +61418,8 @@
           "found": false,
           "rank": null,
           "score": null,
-          "matched_alias": null
+          "matched_alias": null,
+          "status_estimate": "on"
         },
         "dayan": {
           "found": true,
@@ -61243,7 +61453,8 @@
           "found": false,
           "rank": null,
           "score": null,
-          "matched_alias": null
+          "matched_alias": null,
+          "status_estimate": "on"
         },
         "dayan": {
           "found": true,
@@ -61277,7 +61488,8 @@
           "found": false,
           "rank": null,
           "score": null,
-          "matched_alias": null
+          "matched_alias": null,
+          "status_estimate": "on"
         },
         "dayan": {
           "found": true,
@@ -61311,7 +61523,8 @@
           "found": false,
           "rank": null,
           "score": null,
-          "matched_alias": null
+          "matched_alias": null,
+          "status_estimate": "on"
         },
         "dayan": {
           "found": true,
@@ -61345,7 +61558,8 @@
           "found": false,
           "rank": null,
           "score": null,
-          "matched_alias": null
+          "matched_alias": null,
+          "status_estimate": "on"
         },
         "dayan": {
           "found": true,
@@ -61379,7 +61593,8 @@
           "found": false,
           "rank": null,
           "score": null,
-          "matched_alias": null
+          "matched_alias": null,
+          "status_estimate": "on"
         },
         "dayan": {
           "found": true,
@@ -61413,7 +61628,8 @@
           "found": false,
           "rank": null,
           "score": null,
-          "matched_alias": null
+          "matched_alias": null,
+          "status_estimate": "on"
         },
         "dayan": {
           "found": true,
@@ -61447,7 +61663,8 @@
           "found": false,
           "rank": null,
           "score": null,
-          "matched_alias": null
+          "matched_alias": null,
+          "status_estimate": "on"
         },
         "dayan": {
           "found": true,
@@ -61481,7 +61698,8 @@
           "found": false,
           "rank": null,
           "score": null,
-          "matched_alias": null
+          "matched_alias": null,
+          "status_estimate": "on"
         },
         "dayan": {
           "found": true,
@@ -61515,7 +61733,8 @@
           "found": false,
           "rank": null,
           "score": null,
-          "matched_alias": null
+          "matched_alias": null,
+          "status_estimate": "on"
         },
         "dayan": {
           "found": true,
@@ -61549,7 +61768,8 @@
           "found": false,
           "rank": null,
           "score": null,
-          "matched_alias": null
+          "matched_alias": null,
+          "status_estimate": "on"
         },
         "dayan": {
           "found": true,
@@ -61583,7 +61803,8 @@
           "found": false,
           "rank": null,
           "score": null,
-          "matched_alias": null
+          "matched_alias": null,
+          "status_estimate": "on"
         },
         "dayan": {
           "found": true,
@@ -61617,7 +61838,8 @@
           "found": false,
           "rank": null,
           "score": null,
-          "matched_alias": null
+          "matched_alias": null,
+          "status_estimate": "on"
         },
         "dayan": {
           "found": true,
@@ -61651,7 +61873,8 @@
           "found": false,
           "rank": null,
           "score": null,
-          "matched_alias": null
+          "matched_alias": null,
+          "status_estimate": "on"
         },
         "dayan": {
           "found": true,
@@ -61685,7 +61908,8 @@
           "found": false,
           "rank": null,
           "score": null,
-          "matched_alias": null
+          "matched_alias": null,
+          "status_estimate": "on"
         },
         "dayan": {
           "found": true,
@@ -61719,7 +61943,8 @@
           "found": false,
           "rank": null,
           "score": null,
-          "matched_alias": null
+          "matched_alias": null,
+          "status_estimate": "on"
         },
         "dayan": {
           "found": true,
@@ -61753,7 +61978,77 @@
           "found": false,
           "rank": null,
           "score": null,
+          "matched_alias": null,
+          "status_estimate": "on"
+        },
+        "dayan": {
+          "found": true,
+          "rank": 31,
+          "score": 7559,
+          "matched_alias": "我爱李大燕丶"
+        },
+        "renwurenliu": {
+          "found": true,
+          "rank": 391,
+          "score": 6129,
+          "matched_alias": "人五人六"
+        }
+      }
+    },
+    {
+      "captured_at": "2026-12-30T19:20:53+08:00",
+      "season": 10,
+      "first_place_score": 9377,
+      "first_place_name": "溯宇",
+      "cutoff500": 6021,
+      "leaderboard_total": 500,
+      "players": {
+        "daoge": {
+          "found": false,
+          "rank": null,
+          "score": null,
           "matched_alias": null
+        },
+        "zangmu": {
+          "found": true,
+          "rank": 340,
+          "score": 6195,
+          "matched_alias": "最后一支彩笔"
+        },
+        "dayan": {
+          "found": true,
+          "rank": 31,
+          "score": 7559,
+          "matched_alias": "我爱李大燕丶"
+        },
+        "renwurenliu": {
+          "found": true,
+          "rank": 391,
+          "score": 6129,
+          "matched_alias": "人五人六"
+        }
+      },
+      "source": "independent_board_check"
+    },
+    {
+      "captured_at": "2026-12-30T19:51:33+08:00",
+      "season": 10,
+      "first_place_score": 9377,
+      "first_place_name": "溯宇",
+      "cutoff500": 6021,
+      "leaderboard_total": 500,
+      "players": {
+        "daoge": {
+          "found": false,
+          "rank": null,
+          "score": null,
+          "matched_alias": null
+        },
+        "zangmu": {
+          "found": true,
+          "rank": 340,
+          "score": 6195,
+          "matched_alias": "最后一支彩笔"
         },
         "dayan": {
           "found": true,
@@ -61832,11 +62127,25 @@
       "note": "封榜"
     }
   ],
-  "last_checked_at": "2026-12-30T19:17:23+08:00",
+  "last_checked_at": "2026-12-30T19:51:33+08:00",
   "schedule_minutes": [
-    7,
-    27,
-    47
+    11,
+    31,
+    51
   ],
-  "last_data_change_at": "2026-12-30T19:17:23+08:00"
+  "last_data_change_at": "2026-12-30T19:20:53+08:00",
+  "status_estimates": [
+    {
+      "player_id": "zangmu",
+      "season": 10,
+      "from": "2026-11-10T00:41:57+08:00",
+      "through": "2026-12-30T19:17:23+08:00",
+      "off_dates": [
+        "2026-11-10",
+        "2026-11-11"
+      ],
+      "source": "owner_estimate",
+      "note": "按回忆模拟两天离榜，具体日期不确定。其余漏采只估计在榜，均无分数、名次。实测优先。"
+    }
+  ]
 }

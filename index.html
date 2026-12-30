@@ -28,6 +28,35 @@
 .state.off.has-duration{display:flex;flex-wrap:wrap;align-items:baseline;gap:1px 6px;padding:5px 9px;font-size:13px}.state.off.has-duration .absence-days{display:inline;margin:0;font-size:17px;line-height:1.2}.state.off.has-duration small{flex-basis:100%;font-size:9px;line-height:1.2}.timeline-bar{height:25px}.chart-card.focused .season-timeline{max-height:28vh;overflow:auto}
 .timeline-surface{width:100%;min-width:0}.chart-card svg.timeline-axis{display:block;width:100%;height:auto;margin:0;cursor:default;touch-action:auto}.season-timeline{padding-bottom:6px}.timeline-head{margin-bottom:2px}
 .board-season-info{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}.board-count>span,.season-age>span{display:block;font-size:12px;color:var(--muted)}.season-age{text-align:right;white-space:nowrap}.season-age b{color:#315bc4}.season-age button{border:0;background:none;color:#8695b0;padding:2px 0;font-size:10px;cursor:pointer}.season-age button:hover{color:#315bc4;text-decoration:underline}
+.ops-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 14px;font-size:12px;color:#58677f}
+#cadence{flex:1 1 250px;line-height:1.6}
+#cadence.late{color:#a04b0e}
+#dispatchNow{font-size:12px}
+#namePicker{box-sizing:border-box;border:0;padding:0;width:min(540px,94vw);border-radius:18px;max-height:91dvh;overflow:auto}
+#namePicker .duplicate-dialog-head{position:sticky;top:0;background:white;padding:16px 20px 10px;z-index:1}
+.pick-content{display:grid;grid-template-columns:minmax(0,1fr);gap:11px;padding:8px 20px 20px;text-align:left;font-size:14px}
+.pick-content label:not([hidden]){display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-weight:650}
+.pick-content input:not([type=checkbox]),.pick-content select{flex:1;min-width:130px;padding:9px;border:1px solid #d7dfe9;border-radius:9px;background:#fff;color:#16253d;font-size:15px}
+.pick-content input[type=checkbox]{width:16px;height:16px}
+.pick-info{font-size:12px;color:#55667d;line-height:1.55}
+#boardChoices{height:clamp(130px,29dvh,272px);overflow:auto;border:1px solid #dce5ee;border-radius:10px;padding:3px}
+#boardChoices button{display:grid;grid-template-columns:48px 1fr max-content;align-items:center;gap:6px;width:100%;background:white;border:0;border-bottom:1px solid #edf1f6;border-radius:6px;padding:9px 7px;font:inherit;color:#24334b;text-align:left;cursor:pointer}
+#boardChoices button span{font-size:12px;color:#667791}
+#boardChoices button b{overflow-wrap:anywhere}
+#boardChoices button:hover{background:#f0f5ff}
+#boardChoices button[aria-pressed=true]{background:#e4edff;box-shadow:inset 0 0 0 1px #3872d0}
+#boardChoices button:disabled{cursor:default;opacity:.62}
+#pickResult{background:#f2f6fd;border-radius:9px;line-height:1.6;padding:10px;color:#2e4c80;font-size:13px;overflow-wrap:anywhere}
+#confirmName{height:42px}
+#confirmName:disabled{opacity:.5;cursor:default}
+.estimate-note{color:#765114;background:#fff7e6;border:1px solid #f4e1bb;font-size:12px;line-height:1.6;padding:9px 12px;border-radius:9px;margin:6px 0 12px}
+.estimate-key{color:#865314;font-weight:650}
+.timeline-head{flex-wrap:wrap}
+@media(max-width:600px){.pick-content{padding:4px 12px 14px}.ops-row{gap:6px}#cadence{flex-basis:100%}#boardChoices button{font-size:13px;grid-template-columns:37px 1fr max-content}}
+
+.ops-row[hidden]{display:none}
+.bar h2{white-space:nowrap;flex-shrink:0}
+.bar .live-tools{min-width:0}
 </style>
 </head>
 <body><main>
@@ -39,10 +68,17 @@
   <section id="liveView" class="view active">
     <div id="loadError" class="error hidden"></div>
     <div class="bar"><h2><span class="live-dot"></span><span id="seasonLabel">当前赛季</span></h2><div class="live-tools"><label class="season-picker">查看赛季 <select id="seasonSelect" aria-label="选择赛季"></select></label><button class="range-global-btn" id="globalRangeToggle" type="button" data-range="local" title="一键切换所有实时图表的显示范围">全部图表：48h</button><button class="export-btn duplicate-manage-btn hidden" id="duplicateManager" type="button">处理同名</button><button class="export-btn secondary" id="manualManager" type="button">补录分数</button><button class="export-btn" id="exportCsv" type="button">导出本季 CSV</button><button class="export-btn secondary" id="exportBackup" type="button">完整 JSON 备份</button><div class="updated" id="updated">正在读取数据…</div></div></div>
+    <div class="ops-row">
+      <span id="cadence" role="status"></span>
+      <button class="export-btn secondary" id="dispatchNow" type="button" title="在 GitHub 上由仓库所有者确认采集">立即采集</button>
+      <button class="export-btn" id="openPicker" type="button">从榜单改名</button>
+      <a href="https://github.com/dogejjc/doge/actions/workflows/arena.yml" target="_blank" rel="noopener">运行记录 ↗</a>
+    </div>
+    <div id="estimates" class="estimate-note" hidden></div>
     <div id="leaderboardStrip" class="leaderboard-strip"></div>
     <div id="statusGrid" class="status-grid"></div>
     <div class="section-title"><h2>个人走势</h2></div>
-    <div class="chart-guide">点击图表进入定位模式，随后移动鼠标可连续查看，点击图外退出 · 默认近48小时 · 个人图中“≈”表示连续至少6小时分数未变化的时段已压缩，点击可还原真实时间 · 每张图“48h/全季”可单独切换 · 灰影＝未上榜未知 · 空心点＝手动补录</div>
+    <div class="chart-guide">点击图表进入定位模式，随后移动鼠标可连续查看，点击图外退出 · 默认近48小时 · 个人图中“≈”表示连续至少6小时分数未变化的时段已压缩，点击可还原真实时间 · 每张图“48h/全季”可单独切换 · 灰影＝未上榜 · 估计状态不填分数与名次 · 空心点＝手动补录</div>
     <div id="personalCharts" class="chart-grid"></div>
     <div class="section-title"><h2>主播对比</h2><div id="playerChecks" class="checks"></div></div>
     <div id="compareCharts" class="chart-grid"></div>
@@ -55,6 +91,21 @@
     <div id="historyGrid"></div>
   </section>
 </main>
+<dialog id="namePicker" class="duplicate-dialog">
+  <div class="duplicate-dialog-head"><h3>从榜单改名</h3><button id="closePicker" type="button" aria-label="关闭">×</button></div>
+  <div class="pick-content">
+    <label>要改名的主播<select id="renamePlayer"></select></label>
+    <label>查找新 ID<input id="findTag" type="search" placeholder="输入昵称的一部分或名次" autocomplete="off"></label>
+    <div class="pick-info" id="boardInfo" role="status"></div>
+    <div id="boardChoices" aria-label="选择榜单中的游戏 ID"></div>
+    <label class="backfill"><input type="checkbox" id="backfill">从指定日期补回改名后漏掉的记录</label>
+    <label id="backfillLine" hidden>回填起始日（北京时间）<input id="fromDay" type="date"></label>
+    <div id="pickResult" aria-live="polite"></div>
+    <div class="pick-info">每位主播只保留一条追踪线，切换后只匹配所选 ID。回填仅使用已存全榜的唯一同名记录，不覆盖已有成绩。须由仓库所有者在 GitHub 确认提交。</div>
+    <button id="confirmName" class="export-btn" type="button" disabled>去 GitHub 确认改名</button>
+  </div>
+</dialog>
+
 <dialog id="duplicateDialog" class="duplicate-dialog">
   <div class="duplicate-dialog-head"><h3>处理同名账号</h3><button id="duplicateDialogClose" class="duplicate-dialog-close" type="button" aria-label="关闭">×</button></div>
   <div class="duplicate-form">
@@ -88,7 +139,7 @@ const DEFAULT_CONFIG={players:[
 ]};
 const PLAYER_REAL_NAMES={daoge:'谭涛',dayan:'其哥',zangmu:'老中医',renwurenliu:'啦啦啦'};
 const STREAMER_PLACE_ICONS=['🥇','🥈','🥉','🤡'];
-function displayPlayerName(player){const alias=PLAYER_REAL_NAMES[player.id];return alias&&!String(player.name).includes('（')?`${player.name}（${alias}）`:player.name}
+function displayPlayerName(player){player={...player,name:observedName(player)};const alias=PLAYER_REAL_NAMES[player.id];return alias&&!String(player.name).includes('（')?`${player.name}（${alias}）`:player.name}
 function shortPlayerName(player){return PLAYER_REAL_NAMES[player.id]||String(player.name).match(/[（(]([^）)]+)[）)]/)?.[1]||player.name}
 const DEFAULT_LIVE={current_season:9,snapshots:[{captured_at:'2026-09-05T19:56:05+08:00',season:9,cutoff500:4284,leaderboard_total:500,players:{
  daoge:{found:true,rank:22,score:6131},zangmu:{found:true,rank:33,score:5862},dayan:{found:true,rank:17,score:6200},renwurenliu:{found:true,rank:189,score:4967}
@@ -123,7 +174,7 @@ function rangeLabel(mode){return mode==='local'?'48h':'全季'}
 function syncGlobalRangeButton(){const btn=$('#globalRangeToggle');if(!btn)return;btn.dataset.range=GLOBAL_CHART_RANGE;btn.textContent=`全部图表：${rangeLabel(GLOBAL_CHART_RANGE)}`;btn.title=GLOBAL_CHART_RANGE==='local'?'当前所有图表默认显示最近48小时；点击切换全赛季':'当前所有图表默认显示全赛季；点击切回最近48小时'}
 function playerEvents(playerId,season,live){
  const events=[];
- (live.snapshots||[]).filter(s=>Number(s.season)===season).forEach(s=>{const p=s.players?.[playerId]||{};events.push({t:time(s.captured_at),v:p.found?Number(p.score):null,rank:p.rank,found:!!p.found,ambiguous:!!p.ambiguous,candidates:p.candidates||[],cut:s.cutoff500,source:'official',at:s.captured_at})});
+ (live.snapshots||[]).filter(s=>Number(s.season)===season).forEach(s=>{const p=s.players?.[playerId]||{};events.push({t:time(s.captured_at),v:p.found&&p.score!=null?Number(p.score):null,rank:p.rank,found:isOn(p),estimated:isEst(p),restored:!!p.recovery_source,ambiguous:!!p.ambiguous,candidates:p.candidates||[],cut:s.cutoff500,source:'official',at:s.captured_at})});
  (live.manual_records||[]).filter(r=>Number(r.season)===season&&r.player_id===playerId).forEach(r=>events.push({t:time(r.captured_at),v:Number(r.score),rank:null,found:false,cut:r.cutoff500,source:'manual',at:r.captured_at}));
  return events.sort((a,b)=>a.t-b.t);
 }
@@ -158,7 +209,7 @@ function tooltipText(s,p,mode){
  const when=new Date(p.t).toLocaleString('zh-CN',{hour12:false,timeZone:'Asia/Shanghai'}),value=mode==='rank'?`第${fmt(p.v)}名`:mode==='gap'?`${p.v>=0?'+':''}${fmt(p.v)}分`:`${fmt(p.v)}分`,rank=mode==='score'&&p.rank!=null&&Number.isFinite(Number(p.rank))?` · 第${fmt(p.rank)}名`:'';
  return `${s.name} · ${value}${rank} · ${when}${p.source==='manual'?' · 手动补录':''}`;
 }
-function absenceBands(playerId,season,live){return officialStatusRuns(playerEvents(playerId,season,live)).filter(r=>r.state==='off'&&r.end>r.start)}
+function absenceBands(playerId,season,live){return officialStatusRuns(playerEvents(playerId,season,live),true).filter(r=>r.state==='off'&&r.end>r.start)}
 function seasonChartStart(live,season){
  const first=seasonSnapshots(live,season).find(s=>Object.values(s.players||{}).some(p=>p.found&&!p.ambiguous));return first?time(first.captured_at):null;
 }
@@ -177,29 +228,29 @@ function firstEntryBadge(entry){
 function seasonSnapshots(live,season){return (live.snapshots||[]).filter(x=>Number(x.season)===season).sort((a,b)=>time(a.captured_at)-time(b.captured_at))}
 function currentAbsence(playerId,season,live){
  const snaps=seasonSnapshots(live,season),last=snaps.at(-1),state=last?.players?.[playerId];
- if(!state||state.found!==false||state.ambiguous||!snaps.some(s=>s.players?.[playerId]?.found&&!s.players[playerId].ambiguous))return null;
+ if(!state||isOn(state)||state.found!==false||state.ambiguous||!snaps.some(s=>s.players?.[playerId]?.found&&!s.players[playerId].ambiguous))return null;
  let start=time(last.captured_at);
- for(let i=snaps.length-2;i>=0;i--){const p=snaps[i].players?.[playerId];if(!p||p.found!==false||p.ambiguous)break;start=time(snaps[i].captured_at)}
+ for(let i=snaps.length-2;i>=0;i--){const p=snaps[i].players?.[playerId];if(!p||isOn(p)||p.found!==false||p.ambiguous)break;start=time(snaps[i].captured_at)}
  const checked=Number(season)===Number(live.current_season)?time(live.last_checked_at):NaN,end=Math.max(time(last.captured_at),Number.isFinite(checked)?checked:0);
  return{start,end,hours:Math.max(0,end-start)/3600000};
 }
 function durationDays(hours){return (Math.max(0,hours)/24).toFixed(1)}
 function durationHours(hours){return `${Math.floor(Math.max(0,hours)*10)/10}小时`}
 function absenceHours(hours){return `${durationDays(hours)}天（${durationHours(hours)}）`}
-function officialStatusRuns(points){
+function officialStatusRuns(points,splitEstimates=false){
  const all=points.filter(p=>p.source==='official').sort((a,b)=>a.t-b.t),first=all.findIndex(p=>p.found===true&&!p.ambiguous),checks=first<0?[]:all.slice(first),runs=[];
- checks.forEach(p=>{const state=p.ambiguous||typeof p.found!=='boolean'?'unknown':p.found?'on':'off',last=runs.at(-1);if(last&&last.state===state)last.end=p.t;else{if(last)last.end=p.t;runs.push({start:p.t,end:p.t,state})}});
+ checks.forEach(p=>{const state=p.ambiguous||typeof p.found!=='boolean'?'unknown':p.found?'on':'off',last=runs.at(-1);const estimated=splitEstimates&&!!p.estimated;if(last&&last.state===state&&last.estimated===estimated)last.end=p.t;else{if(last)last.end=p.t;runs.push({start:p.t,end:p.t,state,estimated})}});
  return runs;
 }
 function latestSnapshot(live,season){const items=seasonSnapshots(live,season);return items[items.length-1]}
 function seasonPlayerStats(playerId,season,live){
  const snaps=seasonSnapshots(live,season);let highScore=null,highScoreAt=null,bestRank=null,bestRankAt=null,onboardMs=0,estimatedMs=0,previous=null;
  snaps.forEach(s=>{
-  const t=time(s.captured_at),p=s.players?.[playerId]||{},found=!!p.found,score=Number(p.score),rank=Number(p.rank);
+  const t=time(s.captured_at),p=s.players?.[playerId]||{},found=isOn(p),score=p.score==null?NaN:Number(p.score),rank=p.rank==null?NaN:Number(p.rank);
   if(found&&Number.isFinite(score)&&(highScore===null||score>highScore)){highScore=score;highScoreAt=t}
   if(found&&Number.isFinite(rank)&&(bestRank===null||rank<bestRank)){bestRank=rank;bestRankAt=t}
-  if(previous&&previous.found&&found){const elapsed=t-previous.t;if(elapsed>0){onboardMs+=elapsed;if(elapsed>75*60*1000)estimatedMs+=elapsed}}
-  previous={t,found};
+  if(previous&&previous.found&&found){const elapsed=t-previous.t;if(elapsed>0){onboardMs+=elapsed;if(elapsed>75*60*1000||previous.estimated||isEst(p))estimatedMs+=elapsed}}
+  previous={t,found,estimated:isEst(p)};
  });
  (live.manual_records||[]).filter(r=>Number(r.season)===season&&r.player_id===playerId&&Number.isFinite(Number(r.score))).sort((a,b)=>time(a.captured_at)-time(b.captured_at)).forEach(r=>{const score=Number(r.score);if(highScore===null||score>highScore){highScore=score;highScoreAt=time(r.captured_at)}});
  return{highScore,highScoreAt,bestRank,bestRankAt,onboardMs,estimatedMs};
@@ -225,11 +276,11 @@ function latestCurrentManual(playerId,season,live,snapshot){
 function change(dir,amount,estimated=false){amount=Math.max(0,Math.round(Number(amount)||0));return{dir,amount,estimated}}
 function exactChange(delta){if(!Number.isFinite(delta))return null;if(delta>0)return change('up',delta);if(delta<0)return change('down',-delta);return change('flat',0)}
 function playerCurrentContext(playerId,season,live,snapshot){
- const state=snapshot?.players?.[playerId]||{found:false},manual=!state.found&&!state.ambiguous?latestCurrentManual(playerId,season,live,snapshot):null,exactScore=state.found&&Number.isFinite(Number(state.score))?Number(state.score):manual?Number(manual.score):null,rank=state.found&&Number.isFinite(Number(state.rank))?Number(state.rank):null,cut=Number(snapshot?.cutoff500);return{state,manual,exactScore,rank,cut:Number.isFinite(cut)?cut:null};
+ const state=snapshot?.players?.[playerId]||{found:false},manual=!state.found&&!state.ambiguous?latestCurrentManual(playerId,season,live,snapshot):null,exactScore=state.found&&state.score!=null&&Number.isFinite(Number(state.score))?Number(state.score):manual?Number(manual.score):null,rank=state.found&&state.rank!=null&&Number.isFinite(Number(state.rank))?Number(state.rank):null,cut=Number(snapshot?.cutoff500);return{state,manual,exactScore,rank,cut:Number.isFinite(cut)?cut:null};
 }
 function scoreChangeAgainst(ctx,base){
  if(!base)return null;const bp=base.players?.[ctx.playerId]||{},baseFound=!!bp.found&&Number.isFinite(Number(bp.score)),baseScore=baseFound?Number(bp.score):null,baseCut=Number(base.cutoff500);
- if(ctx.state.ambiguous)return null;
+ if(ctx.state.ambiguous||isEst(bp)||isEst(ctx.state))return null;
  if(Number.isFinite(ctx.exactScore)){
   if(baseFound)return exactChange(ctx.exactScore-baseScore);
   if(Number.isFinite(baseCut)){const floor=ctx.exactScore-baseCut;if(floor>0)return change('up',floor,true)}
@@ -240,7 +291,7 @@ function scoreChangeAgainst(ctx,base){
 }
 function rankChangeAgainst(ctx,base){
  if(!base)return null;const bp=base.players?.[ctx.playerId]||{},baseFound=!!bp.found&&Number.isFinite(Number(bp.rank)),baseRank=baseFound?Number(bp.rank):null;
- if(ctx.state.ambiguous)return null;
+ if(ctx.state.ambiguous||isEst(bp)||isEst(ctx.state))return null;
  if(Number.isFinite(ctx.rank)){
   if(baseFound){const gain=baseRank-ctx.rank;if(gain>0)return change('up',gain);if(gain<0)return change('down',-gain);return change('flat',0)}
   const floor=500-ctx.rank;if(floor>0)return change('up',floor,true);return null;
@@ -249,7 +300,7 @@ function rankChangeAgainst(ctx,base){
  return null;
 }
 function playerSnapshotMetric(snapshot,playerId,metric){
- const p=snapshot?.players?.[playerId]||{};if(!p.found)return null;const v=Number(p?.[metric]);return Number.isFinite(v)?v:null;
+ const p=snapshot?.players?.[playerId]||{};if(!p.found||p?.[metric]==null)return null;const v=Number(p?.[metric]);return Number.isFinite(v)?v:null;
 }
 function previousDistinctPlayerSnapshot(snaps,currentT,playerId,metric,currentValue){
  const earlier=[...snaps].reverse().filter(s=>time(s.captured_at)<currentT);
@@ -275,8 +326,8 @@ function deltaChip(label,item,unit='',compact=false){
  const short=compact?label:label;if(!item)return `<span class="delta-chip na">${short} —</span>`;const est=item.estimated?' estimate':'',amount=fmt(item.amount),u=unit||'',magnitude=item.estimated?`${amount}+${u}`:`${amount}${u}`;if(item.dir==='up')return `<span class="delta-chip up${est}">${short} ↑ ${!item.estimated&&unit==='分'?'+':''}${magnitude}</span>`;if(item.dir==='down')return `<span class="delta-chip down${est}">${short} ↓ ${magnitude}</span>`;return `<span class="delta-chip flat">${short} — 0${u}</span>`;
 }
 function formatDateTime(value){return value?new Date(value).toLocaleString('zh-CN',{hour12:false,timeZone:'Asia/Shanghai'}):'—'}
-function nextPlannedCheck(now=new Date()){const base=new Date(now);base.setUTCSeconds(0,0);for(let i=0;i<=60;i++){const candidate=new Date(base.getTime()+i*60000);if(candidate>now&&[7,27,47].includes(candidate.getUTCMinutes()))return candidate}return null}
-function updateStatus(live,snapshot){const checked=live.last_checked_at||snapshot?.captured_at,changed=live.last_data_change_at||snapshot?.captured_at,next=nextPlannedCheck(),age=Date.now()-time(checked),stale=Number.isFinite(age)&&age>90*60000;$('#updated').innerHTML=`<div class="update-line"><strong>最后实际检查</strong> ${formatDateTime(checked)}</div><div class="update-line"><strong>最近数据变化</strong> ${formatDateTime(changed)}</div><div class="update-line"><strong>计划触发（可能延迟）</strong> ${formatDateTime(next?.toISOString())}</div>${stale?'<div class="stale-warning">采集已超过90分钟未更新，请检查 Actions</div>':''}`}
+function nextPlannedCheck(now=new Date()){const base=new Date(now);base.setUTCSeconds(0,0);for(let i=0;i<=60;i++){const candidate=new Date(base.getTime()+i*60000);if(candidate>now&&(APP.live?.schedule_minutes||[11,31,51]).includes(candidate.getUTCMinutes()))return candidate}return null}
+function updateStatus(live,snapshot){renderCadence(live);const checked=live.last_checked_at||snapshot?.captured_at,changed=live.last_data_change_at||snapshot?.captured_at,next=nextPlannedCheck(),age=Date.now()-time(checked),stale=Number.isFinite(age)&&age>90*60000;$('#updated').innerHTML=`<div class="update-line"><strong>最后实际检查</strong> ${formatDateTime(checked)}</div><div class="update-line"><strong>最近数据变化</strong> ${formatDateTime(changed)}</div><div class="update-line"><strong>计划触发（可能延迟）</strong> ${formatDateTime(next?.toISOString())}</div>${stale?'<div class="stale-warning">采集已超过90分钟未更新，请检查 Actions</div>':''}`}
 
 function chartDomain(allPoints,mode){
  const nums=allPoints.flat().map(p=>p.v).filter(Number.isFinite);
@@ -307,7 +358,7 @@ function cutoffRailText(points){
 }
 function absenceRuns(points){
  const all=points.filter(p=>p.source==='official').sort((a,b)=>a.t-b.t),first=all.findIndex(p=>p.found===true&&!p.ambiguous),checks=first<0?[]:all.slice(first),runs=[];let active=null,previous=null;
- checks.forEach(p=>{if(p.found===false){if(!active)active={start:p.t,end:p.t,before:previous&&Number.isFinite(previous.v)?previous:null,after:null};active.end=p.t}else if(active){active.end=p.t;active.after=Number.isFinite(p.v)?p:null;runs.push(active);active=null}previous=p});if(active)runs.push(active);return runs;
+ checks.forEach(p=>{if(p.found===false){if(!active)active={start:p.t,end:p.t,estimated:p.estimated,before:previous&&Number.isFinite(previous.v)?previous:null,after:null};active.end=p.t}else if(active){active.end=p.t;active.after=Number.isFinite(p.v)?p:null;runs.push(active);active=null}previous=p});if(active)runs.push(active);return runs;
 }
 function timeWarpFromGaps(gaps){
  const map=t=>{let out=t;for(const g of gaps){const saved=g.end-g.start-g.shown;if(t>=g.end)out-=saved;else if(t>g.start){out-=(t-g.start)*saved/(g.end-g.start);break}else break}return out};
@@ -323,7 +374,7 @@ function trendTimeWarp(inputSeries){
 }
 function timelineAxisLayout(runs,width){
  const W=Math.max(180,width),L=6,R=W-6,start=runs[0]?.start||0,end=runs.at(-1)?.end||start,total=Math.max(1,end-start),x=t=>L+(t-start)/total*(R-L),measure=text=>[...text].reduce((n,c)=>n+(/[\u3400-\u9fff]/.test(c)?11:6.2),0),used={top:[],bottom:[]},segments=[],callouts=[];
- runs.forEach(r=>{const a=x(r.start),b=x(r.end),cx=(a+b)/2,days=r.end===r.start?'刚开始':`${durationDays((r.end-r.start)/3600000)}天`,name=r.state==='off'?'未上榜':r.state==='on'?'上榜':'待确认',full=`${name} ${days}`,text=b-a>=measure(full)+10?full:b-a>=measure(days)+10?days:null,segment={...r,a,b,cx,days,name,text};segments.push(segment);
+ runs.forEach(r=>{const a=x(r.start),b=x(r.end),cx=(a+b)/2,days=r.end===r.start?'刚开始':`${durationDays((r.end-r.start)/3600000)}天`,name=r.estimated?(r.state==='on'?'估计在榜':'模拟离榜'):r.state==='off'?'未上榜':r.state==='on'?'上榜':'待确认',full=`${name} ${days}`,text=b-a>=measure(full)+10?full:b-a>=measure(days)+10?days:null,segment={...r,a,b,cx,days,name,text};segments.push(segment);
   if(text)return;const w=measure(days)+6;
   for(const side of ['top','bottom']){let placed=false;for(const shift of [0,-8,8,-16,16,-24,24]){const center=Math.max(L+w/2,Math.min(R-w/2,cx+shift)),left=center-w/2,right=center+w/2;if(used[side].some(p=>left<p.right+5&&right>p.left-5))continue;used[side].push({left,right});callouts.push({segment,side,cx:center,left,right,text:days});placed=true;break}if(placed)break}
  });
@@ -333,12 +384,12 @@ function timelineAxisLayout(runs,width){
  runs.slice(1).forEach(r=>addDate(r.start));return{width:W,height:dateY+7,barY,barH,dateY,segments,callouts,dates};
 }
 function populateSeasonTimeline(node,points,firstEntry=null){
- const runs=officialStatusRuns(points);node.replaceChildren();node.hidden=!runs.length;if(!runs.length)return;
- const start=runs[0].start,end=runs.at(-1).end,total=end-start,off=runs.filter(r=>r.state==='off').reduce((n,r)=>n+r.end-r.start,0),head=document.createElement('div');head.className='timeline-head';head.innerHTML=`<strong>本季上榜时间轴</strong><span><span class="timeline-key"><i class="timeline-dot on"></i>上榜</span>　<span class="timeline-key"><i class="timeline-dot"></i>未上榜${total>0?` ${Math.round(off/total*100)}%`:''}</span></span>`;node.append(head);
+ const runs=officialStatusRuns(points,true);node.replaceChildren();node.hidden=!runs.length;if(!runs.length)return;
+ const start=runs[0].start,end=runs.at(-1).end,total=end-start,off=runs.filter(r=>r.state==='off').reduce((n,r)=>n+r.end-r.start,0),head=document.createElement('div');head.className='timeline-head';head.innerHTML=`<strong>本季上榜时间轴</strong><span><span class="timeline-key"><i class="timeline-dot on"></i>上榜</span>　<span class="timeline-key"><i class="timeline-dot"></i>未上榜${total>0?` ${Math.round(off/total*100)}%`:''}</span></span>`;if(runs.some(r=>r.estimated)){const e=document.createElement('span');e.className='estimate-key';e.textContent='虚框为估计状态';head.append(e)}node.append(head);
  const surface=document.createElement('div');surface.className='timeline-surface';node.append(surface);let lastWidth=0;
  const render=width=>{
   width=Math.round(Math.max(180,width));if(width===lastWidth)return;lastWidth=width;const layout=timelineAxisLayout(runs,width),svg=svgEl('svg',{viewBox:`0 0 ${width} ${layout.height}`,class:'timeline-axis','aria-label':'本季上榜与未上榜时间轴'}),color=node.style.getPropertyValue('--timeline-color').trim()||'#3568e8',stateColor=state=>state==='on'?color:state==='off'?'#939eae':'#cbd2dd';
-  layout.segments.forEach(r=>{const rect=svgEl('rect',{x:r.a,y:layout.barY,width:Math.max(0,r.b-r.a),height:layout.barH,fill:stateColor(r.state)});rect.append(svgEl('title',{},`${r.name} · ${absenceHours((r.end-r.start)/3600000)} · ${formatDateTime(new Date(r.start).toISOString())} — ${formatDateTime(new Date(r.end).toISOString())}`));svg.append(rect);if(r.text)svg.append(svgEl('text',{x:r.cx,y:layout.barY+16.5,'text-anchor':'middle',fill:'#fff','font-size':11,'font-weight':850},r.text))});
+  layout.segments.forEach(r=>{const rect=svgEl('rect',{x:r.a,y:layout.barY,width:Math.max(0,r.b-r.a),height:layout.barH,fill:stateColor(r.state),...(r.estimated?{'fill-opacity':.68,stroke:'#83571b','stroke-width':1,'stroke-dasharray':'4 3'}:{})});rect.append(svgEl('title',{},`${r.name} · ${absenceHours((r.end-r.start)/3600000)} · ${formatDateTime(new Date(r.start).toISOString())} — ${formatDateTime(new Date(r.end).toISOString())}`));svg.append(rect);if(r.text)svg.append(svgEl('text',{x:r.cx,y:layout.barY+16.5,'text-anchor':'middle',fill:'#fff','font-size':11,'font-weight':850},r.text))});
   layout.callouts.forEach(c=>{const top=c.side==='top',cy=top?layout.barY-12:layout.barY+layout.barH+13,edge=top?layout.barY:layout.barY+layout.barH;svg.append(svgEl('path',{d:`M${c.segment.cx},${edge} L${c.segment.cx},${top?cy+5:cy-5} L${c.cx},${top?cy+5:cy-5}`,fill:'none',stroke:stateColor(c.segment.state),'stroke-width':1}));svg.append(svgEl('text',{x:c.cx,y:cy+3.5,'text-anchor':'middle',fill:c.segment.state==='on'?color:'#697689','font-size':10.5,'font-weight':800},c.text))});
   const date=t=>new Intl.DateTimeFormat('zh-CN',{timeZone:'Asia/Shanghai',month:'2-digit',day:'2-digit'}).format(new Date(t)).replace('/','-');layout.dates.forEach(d=>{svg.append(svgEl('line',{x1:d.px,x2:d.px,y1:layout.barY+layout.barH,y2:layout.barY+layout.barH+4,stroke:'#b1bac8','stroke-width':1}));svg.append(svgEl('text',{x:d.cx,y:layout.dateY,'text-anchor':'middle',fill:d.t===start?'#d75051':'#8290a5','font-size':d.t===start?11:10,'font-weight':d.t===start?900:500},d.t===start&&firstEntry?`${date(d.t)}（第${firstEntry.order}位）`:date(d.t)))});surface.replaceChildren(svg);
  };
@@ -421,6 +472,7 @@ function lineChart(inputSeries,{mode='score',cutoffs=[],bands=[],title='',subtit
  }
  function inspectionPoint(points,t){let found=null;for(const p of points){if(p.t>t)break;found=p}return found}
  function inspectionValue(p){
+  if(p?.estimated)return p.found?'估计在榜 · 无分数及名次':'模拟离榜 · 无分数及名次';
   if(!p||!Number.isFinite(p.v))return p?.pending?'首次上榜前':p?.ambiguous?'同名待确认':'未上榜';
   if(mode==='rank')return `第${fmt(p.v)}名`;
   if(mode==='gap')return `${p.v>=0?'+':''}${fmt(p.v)}分`;
@@ -434,7 +486,7 @@ function lineChart(inputSeries,{mode='score',cutoffs=[],bands=[],title='',subtit
   const middleTime=unmapT((mapped0+mapped1)/2);
   [[view.x0,label(view.x0)],[middleTime,label(middleTime)],[view.x1,label(view.x1)]].forEach(([t,v],i)=>svg.append(svgEl('text',{x:x(t),y:H-9,'text-anchor':i===0?'start':i===2?'end':'middle',class:'axis'},v)));
   const plot=svgEl('g',{'clip-path':`url(#${clipId})`}),cuts=visibleCuts;
-  bands.filter(b=>b.end>=view.x0&&b.start<=view.x1).forEach(b=>{const sx=Math.max(L,x(Math.max(b.start,view.x0))),ex=Math.min(W-R,x(Math.min(b.end,view.x1)));if(ex>sx){const shade=svgEl('rect',{x:sx,y:T,width:ex-sx,height:H-T-B,fill:'#a0aaba',opacity:rangeMode==='full'?.27:.18});shade.append(svgEl('title',{},`未上榜 ${absenceHours((b.end-b.start)/3600000)}`));plot.append(shade);if(rangeMode==='full'&&ex-sx>180&&showLabels)plot.append(svgEl('text',{x:(sx+ex)/2,y:T+15,'text-anchor':'middle',fill:'#687587','font-size':10,'font-weight':800},`未上榜 ${absenceHours((b.end-b.start)/3600000)}`))}});
+  bands.filter(b=>b.end>=view.x0&&b.start<=view.x1).forEach(b=>{const sx=Math.max(L,x(Math.max(b.start,view.x0))),ex=Math.min(W-R,x(Math.min(b.end,view.x1)));if(ex>sx){const shade=svgEl('rect',{x:sx,y:T,width:ex-sx,height:H-T-B,fill:b.estimated?'#c89443':'#a0aaba',opacity:rangeMode==='full'?.27:.18});shade.append(svgEl('title',{},`${b.estimated?'模拟离榜':'未上榜'} ${absenceHours((b.end-b.start)/3600000)}`));plot.append(shade);if(rangeMode==='full'&&ex-sx>180&&showLabels)plot.append(svgEl('text',{x:(sx+ex)/2,y:T+15,'text-anchor':'middle',fill:'#687587','font-size':10,'font-weight':800},`${b.estimated?'模拟离榜':'未上榜'} ${absenceHours((b.end-b.start)/3600000)}`))}});
   const finiteCuts=cuts.filter(p=>Number.isFinite(p.v)),lastCut=finiteCuts.at(-1),cutOutside=!!lastCut&&(lastCut.v<d0||lastCut.v>d1),cutY=lastCut?Math.max(T+15,Math.min(H-B-8,y(lastCut.v))):null,cutRail=lastCut?{kind:'cut',p:lastCut,px:Math.min(W-R,x(lastCut.t)),py:cutY,ly:cutY,outside:cutOutside,text:`${lastCut.v<d0?'↓ ':lastCut.v>d1?'↑ ':''}${cutoffRailText(finiteCuts)}`,color:'#ed684f'}:null;
   if(mode==='score'&&finiteCuts.length>1)plot.append(svgEl('path',{d:pathFrom(finiteCuts,x,y),fill:'none',stroke:'#ed684f','stroke-width':2,'stroke-dasharray':'7 6'}));
   else if(mode==='score'&&finiteCuts.length===1)plot.append(svgEl('line',{x1:L,x2:W-R,y1:y(finiteCuts[0].v),y2:y(finiteCuts[0].v),stroke:'#ed684f','stroke-width':2,'stroke-dasharray':'7 6'}));
@@ -450,7 +502,7 @@ function lineChart(inputSeries,{mode='score',cutoffs=[],bands=[],title='',subtit
    svg.append(svgEl('text',{x:L-7,y:base+19,'text-anchor':'end',fill:'#7d879b','font-size':9},'未上榜'));
    absentSeries.forEach((s,i)=>{const ly=base+16+i*12;let lastEnd=null;
     s.runs.filter(r=>r.end>=view.x0&&r.start<=view.x1).forEach(r=>{
-     const a=x(Math.max(r.start,view.x0)),b=x(Math.min(r.end,view.x1)),tip=`${s.name} · 未上榜 · 分数和具体排名未知`;
+     const a=x(Math.max(r.start,view.x0)),b=x(Math.min(r.end,view.x1)),tip=`${s.name} · ${r.estimated?'模拟离榜':'未上榜'} · 分数和具体排名未知`;
      if(r.before&&r.start>=view.x0&&r.start<=view.x1){const d=`M${x(r.before.t)},${y(r.before.v)} L${x(r.start)},${ly}`;const link=svgEl('path',{d,fill:'none',stroke:s.color,'stroke-width':1.7,'stroke-dasharray':'4 4',opacity:.7});link.append(svgEl('title',{},tip));lanes.append(link)}
      let d=`M${a},${ly}`;for(let px=a+3;px<b;px+=3)d+=` L${px},${ly+Math.sin((px-a)/3)*1.8}`;d+=` L${b},${ly}`;
      const wave=svgEl('path',{d,fill:'none',stroke:s.color,'stroke-width':2,'stroke-dasharray':'5 3','stroke-linecap':'round'});wave.append(svgEl('title',{},tip));lanes.append(wave);
@@ -481,7 +533,7 @@ function lineChart(inputSeries,{mode='score',cutoffs=[],bands=[],title='',subtit
   }
 
   else if(showLabels&&effectiveLabelMode==='latest'){
-   const rail=series.map(s=>{const current=inspectionPoint(s.points,view.x1);if(showAbsence&&current?.source==='official'&&current.found===false)return null;const pts=s.points.filter(p=>p.t>=view.x0&&p.t<=view.x1&&Number.isFinite(p.v));if(!pts.length)return null;const p=pts[pts.length-1],px=x(p.t),py=y(p.v),value=mode==='rank'?`第${fmt(p.v)}名`:mode==='gap'?`${p.v>=0?'+':''}${fmt(p.v)}`:`${fmt(p.v)}分`,text=`${shortPlayerName(s)} ${value}`;return{kind:'series',s,p,px,py,ly:py,text,color:s.color}}).filter(Boolean);
+   const rail=series.map(s=>{const current=inspectionPoint(s.points,view.x1);if(current?.estimated||showAbsence&&current?.source==='official'&&current.found===false)return null;const pts=s.points.filter(p=>p.t>=view.x0&&p.t<=view.x1&&Number.isFinite(p.v));if(!pts.length)return null;const p=pts[pts.length-1],px=x(p.t),py=y(p.v),value=mode==='rank'?`第${fmt(p.v)}名`:mode==='gap'?`${p.v>=0?'+':''}${fmt(p.v)}`:`${fmt(p.v)}分`,text=`${shortPlayerName(s)} ${value}`;return{kind:'series',s,p,px,py,ly:py,text,color:s.color}}).filter(Boolean);
    if(mode==='score'&&cutRail)rail.push(cutRail)
    layoutRail(rail).forEach(item=>{if(!item.outside)svg.append(svgEl('line',{x1:item.px,y1:item.py,x2:railJoinX,y2:item.ly-4,stroke:item.color,'stroke-width':1,opacity:.42}));svg.append(svgEl('text',{x:railTextX,y:item.ly,'text-anchor':'start',class:item.kind==='cut'?'cut-label':'endpoint-label',fill:item.color},item.text))});
   }else if(showLabels&&mode==='score'&&finiteCuts.length){
@@ -582,7 +634,7 @@ function renderLive(config,live,season){
   {label:'第500名门槛',value:Number.isFinite(cutoff)?`${fmt(cutoff)} 分`:'—',note:'个人图中的红色虚线',metric:'cutoff'},
   {label:'头尾分差',value:Number.isFinite(spread)?`${fmt(spread)} 分`:'—',note:'第1名 − 第500名',metric:'spread'},
   {label:'榜单人数',value:Number.isFinite(total)?fmt(total):'—',note:`S${season} 最近一次抓取`,metric:null}
- ].forEach(item=>{const el=document.createElement('div');el.className='board-stat';const deltas=item.metric?boardDeltas(live,season,snapshot,item.metric):null,deltaHTML=deltas?`<div class="board-deltas">${deltaChip('较上次',deltas.previous,'分')}${deltaChip('较今0点',deltas.today,'分')}</div>`:'';el.innerHTML=item.metric===null?`<div class="board-count"><span>${item.label}</span><b>${item.value}</b><small>${item.note}</small></div><div class="season-age"><span>赛季已开始</span><b id="seasonAgeDays">${seasonAge?durationDays(seasonAge.hours)+'天':'—'}</b><small id="seasonAgeDate">${seasonAge?seasonAge.date.slice(5)+' 开始':'尚未设置'}</small><button id="seasonDateManager" type="button">设置日期</button></div>`:`<span>${item.label}</span><b>${item.value}</b>${deltaHTML}<small>${item.note}</small>`;if(item.metric===null)el.classList.add('board-season-info');strip.append(el)});
+ ].forEach(item=>{const el=document.createElement('div');el.className='board-stat';const deltas=item.metric?boardDeltas(live,season,snapshot,item.metric):null,deltaHTML=deltas?`<div class="board-deltas">${deltaChip('较上次',deltas.previous,'分')}${deltaChip('较今0点',deltas.today,'分')}</div>`:'';el.innerHTML=item.metric===null?`<div class="board-count"><span>${item.label}</span><b>${item.value}</b><small>${item.note}</small></div><div class="season-age"><span>赛季已开始</span><b id="seasonAgeDays">${seasonAge?durationDays(seasonAge.hours)+'天':'—'}</b><small id="seasonAgeDate">${seasonAge?seasonAge.date.slice(5)+' 开始':'尚未设置'}</small><button id="seasonDateManager" type="button">设置日期</button></div>`:`<span>${item.label}</span><b>${item.value}</b>${deltaHTML}<small></small>`;if(item.metric===null)el.classList.add('board-season-info');else el.querySelector('small').textContent=item.note;strip.append(el)});
  const snapsForOrder=seasonSnapshots(live,season);
  const rows=config.players.map((player,sourceIndex)=>{
   const state=snapshot?.players?.[player.id]||{found:false},events=playerEvents(player.id,season,live),known=[...events].reverse().find(e=>Number.isFinite(e.v)),deltas=playerDeltas(player.id,season,live,snapshot),ctx=deltas.ctx||playerCurrentContext(player.id,season,live,snapshot),score=ctx?.exactScore??null,cut=ctx?.cut??(Number.isFinite(Number(known?.cut))?Number(known.cut):null),gap=Number.isFinite(score)&&Number.isFinite(cut)?score-cut:null;
@@ -618,9 +670,9 @@ function renderLive(config,live,season){
   card.innerHTML=`<div class="player-title-row"><div class="player-name"><span class="shape-key" style="color:${player.color}">${SHAPE_TEXT[SHAPES[player.id]]}</span> ${displayPlayerName(player)}</div></div><div class="score-line"><div class="score-main">${placeBadge}<div class="score">${exact?fmt(score):'—'}</div></div><div class="score-deltas">${scoreDeltaHTML}</div></div>${knownText?`<div class="score-note" title="${knownText}">${knownText}</div>`:''}<div class="rank-line"><span class="state ${ambiguous?'ambiguous':state.found?'on':'off'+(offDuration?' has-duration':'')}">${ambiguous?'同名待确认':state.found?`第 ${state.rank} 名`:`未上榜${offDuration?`<strong class="absence-days">${durationDays(offDuration.hours)}天</strong><small>连续 ${durationHours(offDuration.hours)}</small>`:''}`}</span><div class="rank-deltas">${rankDeltaHTML}</div></div>${statsHTML}<div class="meta-row"><span class="gap ${Number.isFinite(gap)&&gap>=0?'up':'down'}">${gapText}</span></div>`;grid.append(card)
  });
  const chartStart=seasonChartStart(live,season),personal=$('#personalCharts');personal.replaceChildren(),cutoffPoints=collapseFlat((live.snapshots||[]).filter(s=>Number(s.season)===season&&Number.isFinite(s.cutoff500)&&(chartStart===null||time(s.captured_at)>=chartStart)).map(s=>({t:time(s.captured_at),v:Number(s.cutoff500)})));
- config.players.forEach(player=>{const entry=entryInfo.get(player.id),events=chartPlayerEvents(player.id,season,live).filter(p=>!entry||p.t>=entry.at),personalCuts=collapseFlat(seasonSnapshots(live,season).filter(s=>Number.isFinite(s.cutoff500)&&(!entry||time(s.captured_at)>=entry.at)).map(s=>({t:time(s.captured_at),v:Number(s.cutoff500)})));personal.append(lineChart([{id:player.id,name:player.name,color:player.color,shape:SHAPES[player.id],points:events}],{title:displayPlayerName(player),subtitle:'',cutoffs:personalCuts,bands:absenceBands(player.id,season,live),labelMode:'keys',rangeId:`personal:${player.id}:score`,compressIdle:true,alignStart:true,firstEntry:entry}))});
+ config.players.forEach(player=>{const entry=entryInfo.get(player.id),events=chartPlayerEvents(player.id,season,live).filter(p=>!entry||p.t>=entry.at),personalCuts=collapseFlat(seasonSnapshots(live,season).filter(s=>Number.isFinite(s.cutoff500)&&(!entry||time(s.captured_at)>=entry.at)).map(s=>({t:time(s.captured_at),v:Number(s.cutoff500)})));personal.append(lineChart([{id:player.id,name:observedName(player),color:player.color,shape:SHAPES[player.id],points:events}],{title:displayPlayerName(player),subtitle:'',cutoffs:personalCuts,bands:absenceBands(player.id,season,live),labelMode:'keys',rangeId:`personal:${player.id}:score`,compressIdle:true,alignStart:true,firstEntry:entry}))});
  const checks=$('#playerChecks');checks.replaceChildren();config.players.forEach(player=>{const label=document.createElement('label');label.innerHTML=`<input type="checkbox" data-player="${player.id}" ${COMPARE_SELECTED.get(player.id)===false?'':'checked'}><span class="shape-key" style="color:${player.color}">${SHAPE_TEXT[SHAPES[player.id]]}</span><span style="color:${player.color};font-weight:800">${displayPlayerName(player)}</span>`;checks.append(label)});
- const drawCompare=()=>{const selected=[...checks.querySelectorAll('input:checked')].map(x=>x.dataset.player),players=config.players.filter(p=>selected.includes(p.id)),base=p=>({id:p.id,name:displayPlayerName(p),color:p.color,shape:SHAPES[p.id]}),scoreSeries=players.map(p=>({...base(p),points:chartPlayerEvents(p.id,season,live)})),gapSeries=players.map(p=>({...base(p),points:chartPlayerEvents(p.id,season,live).map(e=>Number.isFinite(e.v)&&Number.isFinite(e.cut)?({...e,v:e.v-e.cut}):({...e,v:null}))})),rankSeries=players.map(p=>({...base(p),points:chartPlayerEvents(p.id,season,live).filter(e=>e.source==='official').map(e=>e.found&&Number.isFinite(Number(e.rank))?({...e,v:Number(e.rank)}):({...e,v:null}))}));const out=$('#compareCharts');out.replaceChildren();out.append(lineChart(scoreSeries,{title:'四主播分数对比',subtitle:'',cutoffs:cutoffPoints,labelMode:'latest',rangeId:'compare:score',showAbsence:true}));out.append(lineChart(gapSeries,{mode:'gap',title:'距离第500名',subtitle:'',labelMode:'latest',rangeId:'compare:gap',showAbsence:true}));const rank=lineChart(rankSeries,{mode:'rank',title:'上榜排名变化',subtitle:'',labelMode:'latest',rangeId:'compare:rank',showAbsence:true});rank.classList.add('wide');out.append(rank)};checks.querySelectorAll('input').forEach(x=>x.addEventListener('change',()=>{COMPARE_SELECTED.set(x.dataset.player,x.checked);drawCompare()}));drawCompare();renderSeasonSummary(config,live,season);
+ const drawCompare=()=>{const selected=[...checks.querySelectorAll('input:checked')].map(x=>x.dataset.player),players=config.players.filter(p=>selected.includes(p.id)),base=p=>({id:p.id,name:displayPlayerName(p),color:p.color,shape:SHAPES[p.id]}),scoreSeries=players.map(p=>({...base(p),points:chartPlayerEvents(p.id,season,live)})),gapSeries=players.map(p=>({...base(p),points:chartPlayerEvents(p.id,season,live).map(e=>Number.isFinite(e.v)&&Number.isFinite(e.cut)?({...e,v:e.v-e.cut}):({...e,v:null}))})),rankSeries=players.map(p=>({...base(p),points:chartPlayerEvents(p.id,season,live).filter(e=>e.source==='official').map(e=>e.found&&e.rank!=null&&Number.isFinite(Number(e.rank))?({...e,v:Number(e.rank)}):({...e,v:null}))}));const out=$('#compareCharts');out.replaceChildren();out.append(lineChart(scoreSeries,{title:'四主播分数对比',subtitle:'',cutoffs:cutoffPoints,labelMode:'latest',rangeId:'compare:score',showAbsence:true}));out.append(lineChart(gapSeries,{mode:'gap',title:'距离第500名',subtitle:'',labelMode:'latest',rangeId:'compare:gap',showAbsence:true}));const rank=lineChart(rankSeries,{mode:'rank',title:'上榜排名变化',subtitle:'',labelMode:'latest',rangeId:'compare:rank',showAbsence:true});rank.classList.add('wide');out.append(rank)};checks.querySelectorAll('input').forEach(x=>x.addEventListener('change',()=>{COMPARE_SELECTED.set(x.dataset.player,x.checked);drawCompare()}));drawCompare();renderSeasonSummary(config,live,season);
 }
 function hash(s){let h=2166136261;for(const c of s){h^=c.charCodeAt(0);h=Math.imul(h,16777619)}return(h>>>0)/4294967295}
 function historySeries(s){const anchors=[[time(s.start+'T00:00:00Z'),s.startV],...(s.guides||[]).map(p=>[time(p[0]+'T00:00:00Z'),p[1]]),...s.points.map(p=>[time(p[0]+'T00:00:00Z'),p[1]]),[time(s.end+'T00:00:00Z'),s.endV]].sort((a,b)=>a[0]-b[0]).filter((p,i,a)=>!i||p[0]!==a[i-1][0]),out=[];for(let i=0;i<anchors.length-1;i++){const[a,av]=anchors[i],[b,bv]=anchors[i+1],days=Math.max(1,Math.round((b-a)/DAY)),seed=hash(s.id+i),cycles=days>16?2:days>7?1.35:.65;for(let d=0;d<=days;d++){if(i&&d===0)continue;const t=d/days,e=t*t*(3-2*t),base=av+(bv-av)*e,envelope=Math.sin(Math.PI*t),wave=Math.sin(2*Math.PI*cycles*t+seed*4-2)*.72+Math.sin(4*Math.PI*cycles*t+seed*7)*.28;out.push({t:a+d*DAY,v:Math.max(s.floor,Math.min(s.ceil,base+envelope*wave*s.vol))})}}return out}
@@ -629,19 +681,19 @@ function seasonSummaryStats(player,season,live){
  const result={player,firstAt:checks[0]?.captured_at||null,offMs,offRatio:span>0?offMs/span:null,longestOff:Math.max(0,...offRuns.map(r=>r.end-r.start)),longestOn:Math.max(0,...onRuns.map(r=>r.end-r.start)),drops:offRuns.length,returns:0,top1Ms:0,top3Ms:0,top10Ms:0,top10Entries:0,bestRank:null,events:[]};
  const event=(at,text)=>result.events.push({at:time(at),text,player});let previous=null,everTop3=false;
  checks.forEach((s,i)=>{
-  const p=s.players?.[player.id],known=p&&!p.ambiguous&&typeof p.found==='boolean',on=known&&p.found,rank=on&&p.rank!=null&&Number.isFinite(Number(p.rank))?Number(p.rank):null,elapsed=i+1<checks.length?Math.max(0,time(checks[i+1].captured_at)-time(s.captured_at)):0;
+  const p=s.players?.[player.id],known=p&&!p.ambiguous&&typeof p.found==='boolean',on=known&&isOn(p),rank=on&&p.rank!=null&&Number.isFinite(Number(p.rank))?Number(p.rank):null,elapsed=i+1<checks.length&&!isEst(checks[i+1].players?.[player.id])?Math.max(0,time(checks[i+1].captured_at)-time(s.captured_at)):0;
   if(i===0)event(s.captured_at,`首次上榜 · 第${rank??'—'}名`);
   if(rank!==null){result.bestRank=result.bestRank===null?rank:Math.min(result.bestRank,rank);if(rank===1)result.top1Ms+=elapsed;if(rank<=3)result.top3Ms+=elapsed;if(rank<=10)result.top10Ms+=elapsed}
   if(rank!==null&&rank<=10&&(!previous||previous.rank===null||previous.rank>10)){result.top10Entries++;event(s.captured_at,'进入前十')}
   if(rank!==null&&rank<=3&&!everTop3){everTop3=true;event(s.captured_at,'首次进入前三')}
   if(rank===1&&previous?.rank!==1)event(s.captured_at,'登上榜首');
-  if(on&&previous?.known&&!previous.on){result.returns++;event(s.captured_at,`重返榜单 · 第${rank??'—'}名`)}
+  if(on&&previous?.known&&!previous.on){result.returns++;event(s.captured_at,isEst(p)?'估计重返榜单':`重返榜单 · 第${rank??'—'}名`)}
   previous={known,on,rank};
  });return result;
 }
 function renderSeasonSummary(config,live,season){
  const root=$('#seasonSummary');if(!root)return;const detailsOpen=root.querySelector('details')?.open||false;$('#summaryHeading').textContent=`S${season} 赛季小结`;
- const rows=config.players.map(p=>seasonSummaryStats(p,season,live)),eligible=rows.filter(r=>r.firstAt),by=key=>[...eligible].sort((a,b)=>(b[key]??-1)-(a[key]??-1))[0],duration=ms=>`${durationDays(ms/3600000)}天`,durationCell=ms=>`<b>${duration(ms)}</b><small>${durationHours(ms/3600000)}</small>`,name=r=>`<span class="summary-player" style="color:${r.player.color}">${shortPlayerName(r.player)}</span>`,percent=r=>r.offRatio===null?'—':`${(100*r.offRatio).toFixed(1)}%`;
+ const rowsWithEstimates=new Set(config.players.filter(p=>seasonSnapshots(live,season).some(s=>isEst(s.players?.[p.id]))).map(p=>p.id));const rows=config.players.map(p=>seasonSummaryStats(p,season,live)),eligible=rows.filter(r=>r.firstAt),by=key=>[...eligible].sort((a,b)=>(b[key]??-1)-(a[key]??-1))[0],duration=ms=>`${durationDays(ms/3600000)}天`,durationCell=ms=>`<b>${duration(ms)}</b><small>${durationHours(ms/3600000)}</small>`,name=r=>`<span class="summary-player" style="color:${r.player.color}">${shortPlayerName(r.player)}${rowsWithEstimates.has(r.player.id)?'（含估计）':''}</span>`,percent=r=>r.offRatio===null?'—':`${(100*r.offRatio).toFixed(1)}%`;
  const bestTop10=by('top10Ms'),longestOff=by('longestOff'),bestReturns=by('returns'),bestOn=by('longestOn'),highlight=(label,r,value,key)=>{const tied=r?eligible.filter(x=>x[key]===r[key]):[],names=tied.map(x=>shortPlayerName(x.player)).join(' / ');return `<div class="summary-highlight"><span>${label}</span><b style="color:${r?.player.color||'#66738b'};${tied.length>1?'font-size:16px':''}">${r&&r[key]>0?`${names} · ${value}`:'暂无记录'}</b></div>`};
  const table=(headers,body)=>`<div class="summary-scroll"><table class="summary-table"><thead><tr>${headers.map(h=>`<th>${h}</th>`).join('')}</tr></thead><tbody>${body}</tbody></table></div>`;
  const status=rows.map(r=>`<tr><td>${name(r)}</td><td>${r.firstAt?formatDateTime(r.firstAt):'尚未上榜'}</td><td>${r.firstAt?durationCell(r.offMs):'—'}</td><td>${r.firstAt?durationCell(r.longestOff):'—'}</td><td>${percent(r)}</td><td>${r.drops}次</td><td>${r.returns}次</td></tr>`).join('');
@@ -656,10 +708,10 @@ function availableSeasons(live){return [...new Set([Number(live.current_season),
 function csvCell(value){const text=value==null?'':String(value);return/[",\n]/.test(text)?`"${text.replaceAll('"','""')}"`:text}
 function downloadBlob(name,blob){const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}
 function exportSeasonCSV(config,live,season){
- const names=Object.fromEntries(config.players.map(p=>[p.id,p.name])),rows=[];
- (live.snapshots||[]).filter(s=>Number(s.season)===season).forEach(s=>config.players.forEach(p=>{const state=s.players?.[p.id]||{},score=state.found?state.score:null,cut=s.cutoff500,candidates=(state.candidates||[]).map(x=>`第${x.rank}名/${x.score}分`).join('；'),duplicate=candidates&&state.duplicate_selection;rows.push([s.captured_at,`S${season}`,p.id,p.name,'官方榜单',state.ambiguous?'同名待确认':duplicate==='auto'?'上榜（同名自动选择）':duplicate==='owner'?'上榜（同名已更正）':state.found?'上榜':'未上榜',candidates,score,state.rank,cut,Number.isFinite(score)&&Number.isFinite(cut)?score-cut:'',s.first_place_score??'',s.first_place_name??'',s.leaderboard_total??''])}));
- (live.manual_records||[]).filter(r=>Number(r.season)===season).forEach(r=>rows.push([r.captured_at,`S${season}`,r.player_id,names[r.player_id]||r.player_id,'手动补录','未上榜','',r.score,'',r.cutoff500,Number.isFinite(r.score)&&Number.isFinite(r.cutoff500)?r.score-r.cutoff500:'','','','']));
- rows.sort((a,b)=>time(a[0])-time(b[0])||String(a[3]).localeCompare(String(b[3])));const data=[['记录时间','赛季','主播ID','主播','来源','榜单状态','同名候选','分数','排名','前500进榜线','高出进榜线','第一名分数','第一名ID','榜单人数'],...rows].map(row=>row.map(csvCell).join(',')).join('\n'),last=latestSnapshot(live,season)?.captured_at?.slice(0,10)||new Date().toISOString().slice(0,10);downloadBlob(`地下竞技场-S${season}-截至${last}.csv`,new Blob(['\ufeff'+data],{type:'text/csv;charset=utf-8'}));
+ const names=Object.fromEntries(config.players.map(p=>[p.id,observedName(p)])),rows=[];
+ (live.snapshots||[]).filter(s=>Number(s.season)===season).forEach(s=>config.players.forEach(p=>{const state=s.players?.[p.id]||{},score=state.found?state.score:null,cut=s.cutoff500,candidates=(state.candidates||[]).map(x=>`第${x.rank}名/${x.score}分`).join('；'),duplicate=candidates&&state.duplicate_selection;rows.push([s.captured_at,`S${season}`,p.id,state.matched_alias||observedName(p),isEst(state)?'回忆估计':state.recovery_source==='archived_board'?'全榜回填':state.recovery_source?'榜首回填':'官方榜单',isEst(state)?state.status_estimate==='on'?'估计在榜':'模拟离榜':state.ambiguous?'同名待确认':duplicate==='auto'?'上榜（同名自动选择）':duplicate==='owner'?'上榜（同名已更正）':state.found?'上榜':'未上榜',candidates,score,state.rank,cut,Number.isFinite(score)&&Number.isFinite(cut)?score-cut:'',s.first_place_score??'',s.first_place_name??'',s.leaderboard_total??'',state.matched_alias||''])}));
+ (live.manual_records||[]).filter(r=>Number(r.season)===season).forEach(r=>rows.push([r.captured_at,`S${season}`,r.player_id,names[r.player_id]||r.player_id,'手动补录','未上榜','',r.score,'',r.cutoff500,Number.isFinite(r.score)&&Number.isFinite(r.cutoff500)?r.score-r.cutoff500:'','','','','']));
+ rows.sort((a,b)=>time(a[0])-time(b[0])||String(a[3]).localeCompare(String(b[3])));const data=[['记录时间','赛季','主播ID','主播','来源','榜单状态','同名候选','分数','排名','前500进榜线','高出进榜线','第一名分数','第一名ID','榜单人数','命中ID'],...rows].map(row=>row.map(csvCell).join(',')).join('\n'),last=latestSnapshot(live,season)?.captured_at?.slice(0,10)||new Date().toISOString().slice(0,10);downloadBlob(`地下竞技场-S${season}-截至${last}.csv`,new Blob(['\ufeff'+data],{type:'text/csv;charset=utf-8'}));
 }
 function exportFullBackup(config,live){const payload={format:'doge-arena-backup-v1',exported_at:new Date().toISOString(),players:config,live},stamp=new Date().toISOString().replace(/[:.]/g,'-');downloadBlob(`地下竞技场-完整备份-${stamp}.json`,new Blob([JSON.stringify(payload,null,2)],{type:'application/json;charset=utf-8'}))}
 function seasonStartInfo(config,live,season,now=Date.now()){
@@ -699,15 +751,103 @@ function setupDuplicateManager(config,live,season){
  const rebuildGroups=()=>{visible=show.checked?groups:pending;groupSelect.replaceChildren(...visible.map((g,i)=>{const o=document.createElement('option');o.value=i;o.textContent=`${displayPlayerName(g.player)} · ${when(g.events[0].snapshot.captured_at)} — ${when(g.events.at(-1).snapshot.captured_at)} · ${g.events.length}条`;return o}));rebuildTimes()};
  groupSelect.onchange=rebuildTimes;timeSelect.onchange=rebuildCandidates;candidateSelect.onchange=actionSelect.onchange=updateHelp;show.onchange=rebuildGroups;
  button.onclick=()=>{show.checked=!pending.length;actionSelect.value=pending.length?'acknowledge_all':'select';rebuildGroups();dialog.showModal()};$('#duplicateDialogClose').onclick=$('#duplicateCancel').onclick=()=>dialog.close();dialog.onclick=e=>{if(e.target===dialog)dialog.close()};
- go.onclick=()=>{const g=group(),item=event(),action=actionSelect.value;if(!g)return;if(action.startsWith('acknowledge')){const payload={action,season,end_time:action==='acknowledge_all'?latestSnapshot(live,season).captured_at:g.events.at(-1).snapshot.captured_at};if(action==='acknowledge_group'){payload.player_id=g.player.id;payload.start_time=g.events[0].snapshot.captured_at}ownerRequest(`[同名处理] S${season} ${action==='acknowledge_all'?'确认全部当前记录':'确认当前时段'}`,payload)}else{const c=item.candidates[Number(candidateSelect.value)||0],body=['DOGE_DUPLICATE_ACTION_V1',`action=${action}`,`player_id=${g.player.id}`,`season=${season}`,`captured_at=${item.snapshot.captured_at}`,`score=${c.score}`,`rank=${c.rank}`].join('\n'),params=new URLSearchParams({title:`[同名处理] S${season} ${g.player.name} ${action==='select'?'设为本人':'排除候选'}`,body});window.open(`https://github.com/dogejjc/doge/issues/new?${params}`,'_blank','noopener')}dialog.close()};
+ go.onclick=()=>{const g=group(),item=event(),action=actionSelect.value;if(!g)return;if(action.startsWith('acknowledge')){const payload={action,season,end_time:action==='acknowledge_all'?latestSnapshot(live,season).captured_at:g.events.at(-1).snapshot.captured_at};if(action==='acknowledge_group'){payload.player_id=g.player.id;payload.start_time=g.events[0].snapshot.captured_at}ownerRequest(`[同名处理] S${season} ${action==='acknowledge_all'?'确认全部当前记录':'确认当前时段'}`,payload)}else{const c=item.candidates[Number(candidateSelect.value)||0],body=['DOGE_DUPLICATE_ACTION_V1',`action=${action}`,`player_id=${g.player.id}`,`season=${season}`,`captured_at=${item.snapshot.captured_at}`,`score=${c.score}`,`rank=${c.rank}`].join('\n'),params=new URLSearchParams({title:`[同名处理] S${season} ${observedName(g.player)} ${action==='select'?'设为本人':'排除候选'}`,body});window.open(`https://github.com/dogejjc/doge/issues/new?${params}`,'_blank','noopener')}dialog.close()};
  rebuildGroups();
 }
 function renderApp(){
- const {config,live,season}=APP,select=$('#seasonSelect'),seasons=availableSeasons(live);syncGlobalRangeButton();const globalRangeBtn=$('#globalRangeToggle');if(globalRangeBtn)globalRangeBtn.onclick=()=>{GLOBAL_CHART_RANGE=GLOBAL_CHART_RANGE==='local'?'full':'local';CHART_RANGE_OVERRIDES.clear();renderApp()};select.replaceChildren(...seasons.map(n=>{const option=document.createElement('option');option.value=n;option.textContent=`S${n}${n===Number(live.current_season)?'（当前）':''}`;return option}));select.value=String(season);select.onchange=()=>{APP.season=Number(select.value);renderApp()};$('#exportCsv').onclick=()=>exportSeasonCSV(config,live,APP.season);$('#exportBackup').onclick=()=>exportFullBackup(config,live);renderLive(config,live,season);setupDuplicateManager(config,live,season);setupManualManager(config,season);setupSeasonDateManager(config,live,season);
+ const {config,live,season}=APP,select=$('#seasonSelect'),seasons=availableSeasons(live);syncGlobalRangeButton();const globalRangeBtn=$('#globalRangeToggle');if(globalRangeBtn)globalRangeBtn.onclick=()=>{GLOBAL_CHART_RANGE=GLOBAL_CHART_RANGE==='local'?'full':'local';CHART_RANGE_OVERRIDES.clear();renderApp()};select.replaceChildren(...seasons.map(n=>{const option=document.createElement('option');option.value=n;option.textContent=`S${n}${n===Number(live.current_season)?'（当前）':''}`;return option}));select.value=String(season);select.onchange=()=>{APP.season=Number(select.value);renderApp()};$('#exportCsv').onclick=()=>exportSeasonCSV(config,live,APP.season);$('#exportBackup').onclick=()=>exportFullBackup(config,live);const shown=showNameForSeason(config,live,season);renderLive(shown,live,season);estimateNotice(live,season);document.querySelector('.ops-row').hidden=season!==Number(live.current_season);setupDuplicateManager(shown,live,season);setupManualManager(shown,season);setupSeasonDateManager(config,live,season);
 }
 function applyData(config,live){const current=Number(live.current_season),signature=JSON.stringify([config,live]),changed=signature!==APP.dataSignature;if(APP.season===null||APP.lastCurrent===null||current>APP.lastCurrent)APP.season=current;APP.config=config;APP.live=live;APP.lastCurrent=current;if(!changed)return;APP.dataSignature=signature;renderApp()}
 async function load(){try{const[config,live]=await Promise.all([getJSON('players.json'),getJSON('live.json')]);$('#loadError').classList.add('hidden');applyData(config,live)}catch(error){if(location.protocol==='file:'){applyData(DEFAULT_CONFIG,DEFAULT_LIVE);$('#loadError').classList.add('hidden');return}$('#loadError').textContent='实时数据暂时无法读取：'+error.message;$('#loadError').classList.remove('hidden')}}
-renderHistory();load();setInterval(load,60000);setInterval(()=>{if(APP.live&&APP.season===Number(APP.live.current_season))updateStatus(APP.live,latestSnapshot(APP.live,APP.season));updateSeasonAge(APP.config,APP.live,APP.season)},30000);
+// Preserve the raw no-match flag and only project estimates into status and duration metrics.
+const isOn=p=>p?.found===true||p?.status_estimate==='on';
+const isEst=p=>!p?.found&&['on','off'].includes(p?.status_estimate);
+function observedName(player){return player.active_name||player.name}
+function showNameForSeason(config,live,season){
+ if(Number(live.current_season)===Number(season))return config;
+ const history=seasonSnapshots(live,season).reverse();
+ return {...config,players:config.players.map(p=>{
+  const prior=history.find(s=>s.players?.[p.id]?.matched_alias)?.players?.[p.id]?.matched_alias;
+  return {...p,active_name:prior||p.name};
+ })};
+}
+function prettyInterval(ms){
+ if(!Number.isFinite(ms)||ms<0)return '—';
+ const m=Math.floor(ms/60000);return (m>=60?Math.floor(m/60)+' 小时 ':'')+m%60+' 分钟';
+}
+function renderCadence(live){
+ const el=$('#cadence'), stamps=live.snapshots.map(s=>time(s.captured_at)).filter(Number.isFinite).sort((a,b)=>a-b);
+ const n=stamps.length, age=Date.now()-stamps.at(-1), late=age>90*60000;
+ el.classList.toggle('late',late);
+ el.textContent='近 24 小时采集 '+stamps.filter(t=>t>Date.now()-DAY).length+' 次  ·  上次间隔 '+prettyInterval(stamps[n-1]-stamps[n-2])+'  ·  距今 '+prettyInterval(age)+(late?'，可手动采集':'');
+}
+function configurePicker(){
+ const modal=$('#namePicker'), player=$('#renamePlayer'), query=$('#findTag'), box=$('#boardChoices'), info=$('#boardInfo'), result=$('#pickResult'), save=$('#confirmName'), refill=$('#backfill'), day=$('#fromDay');
+ let board=null,picked=null,roster=[],counts=new Map();
+ function summary(){
+  const p=roster.find(v=>v.id===player.value);
+  const dateOK=!refill.checked||(day.value&&day.checkValidity());
+  save.disabled=!picked||!p||!dateOK||!board;
+  result.textContent=!picked?'请选择榜单中的一行。重名或已被其他主播使用的 ID 不可直接绑定。':
+   !dateOK?'请选择不晚于这次榜单的日期。':
+   (observedName(p)===picked.tag?'当前 ID 为 '+picked.tag:observedName(p)+' → '+picked.tag)+'　·　第 '+picked.rank+' 名，'+fmt(picked.score)+' 分。'+(refill.checked?'从 '+day.value+' 起按存档核对。':'从所选榜单开始追踪。');
+ }
+ function filterBoard(){
+  if(!board)return;
+  const q=query.value.trim().toLowerCase(), fragment=document.createDocumentFragment();
+  picked=null;box.replaceChildren();summary();
+  let total=0;
+  board.rows.forEach(([tag,score],i)=>{
+   const rank=i+1;
+   if(q&&!tag.toLowerCase().includes(q)&&String(rank)!==q.replace(/^#/,'')&&String(score)!==q)return;
+   total++;
+   const other=roster.find(p=>p.id!==player.value&&p.aliases?.includes(tag)), current=roster.find(p=>p.id===player.value);
+   const msg=counts.get(tag)>1?'同名 '+counts.get(tag)+' 人':/^\*+$|[<>]/.test(tag)?'不可选':other?'已绑定':current.aliases?.includes(tag)?'正在使用':'';
+   const btn=document.createElement('button');btn.type='button';btn.disabled=!!msg&&msg!=='正在使用';btn.setAttribute('aria-pressed','false');
+   for(const [kind,txt] of [['span','#'+rank],['b',tag],['span',(msg?msg+' · ':'')+fmt(score)+' 分']]){
+    const e=document.createElement(kind);e.textContent=txt;btn.append(e);
+   }
+   btn.onclick=()=>{box.querySelector('[aria-pressed=true]')?.setAttribute('aria-pressed','false');btn.setAttribute('aria-pressed','true');picked={tag,rank,score};summary()};
+   fragment.append(btn);
+  });
+  if(!total)box.textContent='没有符合条件的 ID。请先更新榜单，或核对搜索内容。';
+  box.append(fragment);box.scrollTop=0;
+  info.textContent='S'+board.season+'　'+formatDateTime(board.captured_at)+'　·　匹配 '+total+' / '+board.rows.length+' 人';
+ }
+ $('#closePicker').onclick=()=>modal.close();
+ $('#openPicker').onclick=async()=>{
+  board=picked=null;roster=APP.config.players;player.replaceChildren(...roster.map(p=>new Option(displayPlayerName(p),p.id)));
+  query.value='';box.replaceChildren();refill.checked=false;day.value='';$('#backfillLine').hidden=true;summary();info.textContent='正在读取最近归档的国服榜单…';modal.showModal();
+  try{
+   const next=await getJSON('leaderboard.json');
+   if(next.season!==Number(APP.live.current_season)||next.rows.length!==Math.min(500,next.total)||!next.rows.length)throw Error('不完整');
+   board=next;day.max=board.captured_at.slice(0,10);day.min=seasonSnapshots(APP.live,board.season).find(s=>s.captured_at>=APP.live.archive_started_at)?.captured_at.slice(0,10)||day.max;
+   counts=new Map();for(const [tag] of board.rows)counts.set(tag,(counts.get(tag)||0)+1);
+   filterBoard();
+  }catch{info.textContent='暂时读取不到完整榜单，请稍后重试或点击“立即采集”。';save.disabled=true}
+ };
+ player.onchange=filterBoard;query.oninput=filterBoard;
+ refill.onchange=()=>{$('#backfillLine').hidden=!refill.checked;if(refill.checked&&!day.value)day.value=day.max;summary()};
+ day.oninput=summary;
+ save.onclick=()=>{
+  if(save.disabled||!board||!picked)return;
+  const p=roster.find(v=>v.id===player.value);
+  ownerRequest('[榜单改名] '+shortPlayerName(p)+' · S'+board.season,{action:'select_board_name',player_id:p.id,previous_aliases:p.aliases,season:board.season,captured_at:board.captured_at,alias:picked.tag,rank:picked.rank,score:picked.score,since:refill.checked?day.value:null});
+ };
+ $('#dispatchNow').onclick=()=>ownerRequest('[立即采集] 国服地下竞技场',{action:'check_board'});
+}
+function estimateNotice(live,season){
+ const notes=(live.status_estimates||[]).filter(row=>Number(row.season)===Number(season));
+ const node=$('#estimates');node.hidden=!notes.length;
+ node.textContent=notes.map(m=>{
+  const player=APP.config.players.find(p=>p.id===m.player_id);
+  const states=seasonSnapshots(live,season).map(s=>s.players?.[m.player_id]).filter(Boolean);
+  const days=m.off_dates.map(d=>d.slice(5).replace('-','/')).join('、');
+  return (player?shortPlayerName(player):'该主播')+' · '+states.filter(s=>s.recovery_source==='first_place_name+first_place_score').length+' 条榜首记录已找回。'+m.from.slice(5,10).replace('-','/')+' 至 '+m.through.slice(5,10).replace('-','/')+' 的缺失记录按回忆估计，'+days+' 模拟离榜，其余缺失时段估计在榜。估计状态只计入上榜与离榜统计，分数及名次留空。';
+ }).join(' ');
+}
+
+configurePicker();renderHistory();load();setInterval(load,60000);setInterval(()=>{if(APP.live&&APP.season===Number(APP.live.current_season))updateStatus(APP.live,latestSnapshot(APP.live,APP.season));updateSeasonAge(APP.config,APP.live,APP.season)},30000);
 </script>
 </body>
 </html>

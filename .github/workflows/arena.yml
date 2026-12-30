@@ -4,7 +4,10 @@ on:
   push:
     branches: ["main", "master"]
   schedule:
-    - cron: "7,27,47 * * * *"
+    # Separate off-peak requests, still best effort on GitHub-hosted runners.
+    - cron: "11 * * * *"
+    - cron: "31 * * * *"
+    - cron: "51 * * * *"
   issues:
     types: [opened]
   workflow_dispatch:
@@ -27,7 +30,7 @@ on:
         type: choice
         options:
           - 一本正经的稻哥
-          - 最后一只脏牧
+          - 老中医
           - 我爱李大燕丶
           - 人五人六
       score:
@@ -47,7 +50,7 @@ on:
         required: false
         type: string
       new_alias:
-        description: "主播新的完整游戏ID"
+        description: "建议在网页点「从榜单改名」。此处仅接受最新榜单唯一命中的完整 ID"
         required: false
         type: string
       note:
@@ -75,15 +78,17 @@ jobs:
       github.event_name == 'schedule' ||
       github.event_name == 'push' ||
       (github.event_name == 'workflow_dispatch' && github.actor == github.repository_owner) ||
-      (github.event_name == 'issues' && github.actor == github.repository_owner && (startsWith(github.event.issue.title, '[同名处理]') || startsWith(github.event.issue.title, '[分数补录]') || startsWith(github.event.issue.title, '[赛季设置]')))
+      (github.event_name == 'issues' && github.actor == github.repository_owner && (startsWith(github.event.issue.title, '[同名处理]') || startsWith(github.event.issue.title, '[分数补录]') || startsWith(github.event.issue.title, '[赛季设置]') || startsWith(github.event.issue.title, '[榜单改名]') || startsWith(github.event.issue.title, '[立即采集]')))
     runs-on: ubuntu-latest
     timeout-minutes: 10
     environment:
       name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+      url: ${{ steps.publish.outputs.page_url || steps.retry.outputs.page_url }}
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
 
@@ -97,7 +102,7 @@ jobs:
         run: python admin.py website-issue --body "$ISSUE_BODY"
 
       - name: Read official leaderboard
-        if: github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.operation == '立即读取官方榜单')
+        if: github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.operation == '立即读取官方榜单') || (github.event_name == 'push' && contains(github.event.head_commit.message, '[collect]'))
         run: python tracker.py
 
       - name: Add manual score
@@ -153,34 +158,44 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add live.json players.json
+          git add live.json players.json leaderboard.json archive/
           if git diff --cached --quiet; then
             echo "No data file change"
           else
             git commit -m "Update arena data"
-            git push
+            git push || (sleep 8 && git push)
           fi
-
-      - name: Close processed duplicate issue
-        if: github.event_name == 'issues' && success()
-        env:
-          GH_TOKEN: ${{ github.token }}
-          ISSUE_NUMBER: ${{ github.event.issue.number }}
-        run: gh issue close "$ISSUE_NUMBER" --comment "操作已处理，网页会在本次发布完成后显示结果。"
 
       - name: Prepare website
         run: |
           mkdir -p _site
-          cp index.html players.json live.json _site/
+          cp index.html players.json live.json leaderboard.json _site/
 
       - name: Configure GitHub Pages
-        uses: actions/configure-pages@v5
+        uses: actions/configure-pages@v6
 
       - name: Upload website
-        uses: actions/upload-pages-artifact@v3
+        uses: actions/upload-pages-artifact@v5
         with:
           path: _site
 
       - name: Publish website
-        id: deployment
-        uses: actions/deploy-pages@v4
+        id: publish
+        continue-on-error: true
+        uses: actions/deploy-pages@v5
+
+      - name: Allow time for artifact metadata
+        if: steps.publish.outcome == 'failure'
+        run: sleep 18
+
+      - name: Retry a failed Pages publication once
+        id: retry
+        if: steps.publish.outcome == 'failure'
+        uses: actions/deploy-pages@v5
+
+      - name: Close owner request after publication
+        if: github.event_name == 'issues' && success()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ISSUE_NUMBER: ${{ github.event.issue.number }}
+        run: gh issue close "$ISSUE_NUMBER" --comment "操作已处理，网页已发布。"

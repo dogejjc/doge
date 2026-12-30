@@ -6,6 +6,7 @@ from pathlib import Path
 from urllib.parse import urlencode
 from urllib.request import Request, urlopen
 from zoneinfo import ZoneInfo
+from boards import compact_board, store
 
 API = "https://webapi.blizzard.cn/hs-rank-api-server/api/game/ranks"
 MODE = "undergroundarena"
@@ -17,7 +18,7 @@ PLAYERS_EXAMPLE_FILE = Path("players.example.json")
 LIVE_FILE = Path("live.json")
 LIVE_EXAMPLE_FILE = Path("live.example.json")
 TZ = ZoneInfo("Asia/Shanghai")
-SCHEDULE_MINUTES = [7, 27, 47]
+SCHEDULE_MINUTES = [11, 31, 51]
 
 
 def read_json(path, default):
@@ -202,9 +203,20 @@ def main():
     if not config.get("players"):
         raise RuntimeError("players.json has no players")
 
-    checked_at = datetime.now(TZ).isoformat(timespec="seconds")
     season = detect_season(live)
-    rows, total, cutoff, first_score, first_name = fetch_leaderboard(season)
+    for attempt in range(2):
+        try:
+            rows, total, cutoff, first_score, first_name = fetch_leaderboard(season)
+            checked_at = datetime.now(TZ).isoformat(timespec="seconds")
+            board = compact_board(season, checked_at, rows, total)
+            break
+        except Exception as exc:
+            if attempt:
+                raise
+            print(f"Board unavailable or inconsistent ({exc}), retrying the whole board")
+            time.sleep(10)
+    if live.get("last_checked_at") and checked_at <= live["last_checked_at"]:
+        raise ValueError("A newer check is already present")
     expire_duplicate_exclusions(live, config["players"], rows, season, checked_at)
     previous = next(
         (item for item in reversed(live.get("snapshots", [])) if int(item.get("season", 0)) == season),
@@ -223,6 +235,8 @@ def main():
         live.get("duplicate_exclusions", []),
     )
 
+    store(board)
+    live.setdefault("archive_started_at", checked_at)
     live["current_season"] = season
     live["last_checked_at"] = checked_at
     live["schedule_minutes"] = SCHEDULE_MINUTES

@@ -5,6 +5,7 @@ import os
 from datetime import datetime
 from pathlib import Path
 from zoneinfo import ZoneInfo
+import boards
 
 PLAYERS_FILE = Path("players.json")
 PLAYERS_EXAMPLE_FILE = Path("players.example.json")
@@ -65,8 +66,10 @@ def parse_season(value, fallback=9):
 
 
 def find_player(config, player_id):
+    if player_id == "老中医":
+        player_id = "zangmu"
     player = next(
-        (item for item in config.get("players", []) if item.get("id") == player_id or item.get("name") == player_id),
+        (item for item in config.get("players", []) if player_id and player_id in (item.get("id"), item.get("name"), item.get("active_name"))),
         None,
     )
     if not player:
@@ -127,25 +130,29 @@ def add_score(args, actor):
 
 
 def add_alias(args, actor):
+    """The legacy Actions form must also match an exact, unambiguous board row."""
     ensure_data_files()
     config = read_json(PLAYERS_FILE)
     player = find_player(config, args.player)
     alias = args.alias.strip()
-    if not alias:
-        raise ValueError("New alias is empty")
-    for item in config.get("players", []):
-        if alias in item.get("aliases", []) and item.get("id") != player.get("id"):
-            raise ValueError("This alias already belongs to another player")
-    if alias not in player.setdefault("aliases", []):
-        player["aliases"].append(alias)
-        config.setdefault("alias_history", []).append({
-            "player_id": player["id"],
-            "alias": alias,
-            "added_at": datetime.now(TZ).isoformat(timespec="seconds"),
-            "entered_by": actor,
-        })
-        write_json(PLAYERS_FILE, config)
-    print(f"Alias registered: {player['name']} <- {alias}")
+    board = boards.load_latest()
+    found = boards.candidates(board, alias)
+    if len(found) != 1:
+        raise ValueError("Pick a unique current ID from the website leaderboard")
+    apply_name(dict(player_id=player["id"], alias=alias, previous_aliases=player["aliases"],
+                    season=board["season"], captured_at=board["captured_at"],
+                    rank=found[0][0], score=found[0][1]), actor)
+
+
+def apply_name(payload, actor):
+    ensure_owner()
+    config, live = read_json(PLAYERS_FILE), read_json(LIVE_FILE)
+    player = find_player(config, payload["player_id"])
+    n = boards.remap(config, live, player, payload, actor)
+    write_json(PLAYERS_FILE, config)
+    if n:
+        write_json(LIVE_FILE, live)
+    print(f"Verified {player['id']} against archive, recovered {n} matches.")
 
 
 def resolve_duplicate(args, actor):
@@ -383,6 +390,11 @@ def apply_website_issue(args, actor):
     if not isinstance(payload, dict):
         raise ValueError("Invalid request payload")
     action = payload.get("action")
+    if action == "select_board_name":
+        return apply_name(payload, actor)
+    if action == "check_board":
+        import tracker
+        return tracker.main()
     if action == "set_season_start":
         ensure_data_files()
         live, config = read_json(LIVE_FILE), read_json(PLAYERS_FILE)
@@ -471,7 +483,8 @@ def merge_players(current, incoming):
             by_id[pid] = imported
             continue
         target = by_id[pid]
-        for alias in imported.get("aliases", []):
+        # After an explicit name switch a backup must not resurrect a retired alias.
+        for alias in ([] if target.get("active_name") else imported.get("aliases", [])):
             if alias not in target.setdefault("aliases", []):
                 target["aliases"].append(alias)
         for key in ("name", "color"):
@@ -488,6 +501,11 @@ def merge_players(current, incoming):
 
 def merge_live(current, incoming):
     current["current_season"] = max(int(current.get("current_season", 9)), int(incoming.get("current_season", 9)))
+    if incoming.get("archive_started_at"):
+        current.setdefault("archive_started_at", incoming["archive_started_at"])
+    for note in incoming.get("status_estimates", []):
+        if note not in current.setdefault("status_estimates", []):
+            current["status_estimates"].append(note)
     for meta in ("last_checked_at", "last_data_change_at"):
         if incoming.get(meta) and (not current.get(meta) or incoming[meta] > current[meta]):
             current[meta] = incoming[meta]
@@ -497,7 +515,23 @@ def merge_live(current, incoming):
     for imported in incoming.get("snapshots", []):
         key = (int(imported.get("season", 0)), imported.get("captured_at"))
         if key in by_key:
-            merge_missing(by_key[key], imported)
+            # Keep complete player states atomic. In particular, never merge a score
+            # into an existing found=false record or overwrite a reviewed match.
+            present = by_key[key]
+            merge_missing(present, {k:v for k,v in imported.items() if k!="players"})
+            for pid, state in imported.get("players", {}).items():
+                current_state = present.setdefault("players", {}).get(pid)
+                if not current_state:
+                    present["players"][pid] = state
+                elif (current_state.get("found") is False and current_state.get("score") is None
+                      and current_state.get("rank") is None and not current_state.get("candidates")
+                      and not current_state.get("duplicate_selection") and not current_state.get("duplicate_reviewed")
+                      and not current_state.get("ambiguous")):
+                    if (state.get("found") is True and type(state.get("score")) is int
+                            and type(state.get("rank")) is int and 1 <= state["rank"] <= 500):
+                        present["players"][pid] = state
+                    elif not current_state.get("status_estimate") and state.get("status_estimate") in ("on","off"):
+                        current_state["status_estimate"] = state["status_estimate"]
         else:
             snapshots.append(imported)
             by_key[key] = imported
@@ -585,7 +619,12 @@ def import_csv(args):
                 snap["leaderboard_total"] = total
             status = (row.get("榜单状态") or row.get("found") or "").strip()
             found = status in ("上榜", "true", "True", "1") or bool(rank_text)
-            snap["players"][pid] = {"found": found, "rank": int(float(rank_text)) if rank_text else None, "score": score if found else None, "matched_alias": None}
+            state = {"found": found, "rank": int(float(rank_text)) if rank_text else None, "score": score if found else None, "matched_alias": row.get("命中ID") or None}
+            if status in ("估计在榜", "模拟离榜") and not found:
+                state["status_estimate"] = "on" if status=="估计在榜" else "off"
+            if found and source_name in ("榜首回填", "全榜回填"):
+                state["recovery_source"] = "archived_board" if source_name=="全榜回填" else "first_place_name+first_place_score"
+            snap["players"][pid] = state
 
     incoming = {"current_season": max([live.get("current_season", 9)] + [s for s, _ in groups.keys()]), "snapshots": list(groups.values()), "manual_records": manual}
     merge_live(live, incoming)
