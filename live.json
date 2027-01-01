@@ -62641,6 +62641,40 @@
           "matched_alias": null
         }
       }
+    },
+    {
+      "captured_at": "2027-01-01T11:20:54+08:00",
+      "season": 10,
+      "first_place_score": 9377,
+      "first_place_name": "溯宇",
+      "cutoff500": 6027,
+      "leaderboard_total": 500,
+      "players": {
+        "daoge": {
+          "found": false,
+          "rank": null,
+          "score": null,
+          "matched_alias": null
+        },
+        "zangmu": {
+          "found": true,
+          "rank": 97,
+          "score": 6965,
+          "matched_alias": "最后一支彩笔"
+        },
+        "dayan": {
+          "found": true,
+          "rank": 326,
+          "score": 6242,
+          "matched_alias": "我爱李大燕丶"
+        },
+        "renwurenliu": {
+          "found": false,
+          "rank": null,
+          "score": null,
+          "matched_alias": null
+        }
+      }
     }
   ],
   "manual_records": [
@@ -62705,13 +62739,13 @@
       "note": "封榜"
     }
   ],
-  "last_checked_at": "2027-01-01T06:44:53+08:00",
+  "last_checked_at": "2027-01-01T11:20:54+08:00",
   "schedule_minutes": [
     11,
     31,
     51
   ],
-  "last_data_change_at": "2027-01-01T06:25:11+08:00",
+  "last_data_change_at": "2027-01-01T11:20:54+08:00",
   "status_estimates": [
     {
       "player_id": "zangmu",
