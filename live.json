@@ -62981,6 +62981,40 @@
           "matched_alias": null
         }
       }
+    },
+    {
+      "captured_at": "2027-01-02T09:56:51+08:00",
+      "season": 10,
+      "first_place_score": 9377,
+      "first_place_name": "溯宇",
+      "cutoff500": 6032,
+      "leaderboard_total": 500,
+      "players": {
+        "daoge": {
+          "found": false,
+          "rank": null,
+          "score": null,
+          "matched_alias": null
+        },
+        "zangmu": {
+          "found": true,
+          "rank": 33,
+          "score": 7549,
+          "matched_alias": "最后一支彩笔"
+        },
+        "dayan": {
+          "found": true,
+          "rank": 138,
+          "score": 6706,
+          "matched_alias": "我爱李大燕丶"
+        },
+        "renwurenliu": {
+          "found": false,
+          "rank": null,
+          "score": null,
+          "matched_alias": null
+        }
+      }
     }
   ],
   "manual_records": [
@@ -63045,7 +63079,7 @@
       "note": "封榜"
     }
   ],
-  "last_checked_at": "2027-01-02T09:44:24+08:00",
+  "last_checked_at": "2027-01-02T09:56:51+08:00",
   "schedule_minutes": [
     11,
     31,
